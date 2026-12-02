@@ -1,6 +1,6 @@
 # Full skill catalog
 
-1148 installable `SKILL.md` skills across 12 categories. See [README.md](./README.md) for quick install commands, lean presets, and direct vendor installs.
+1149 installable `SKILL.md` skills across 12 categories. See [README.md](./README.md) for quick install commands, lean presets, and direct vendor installs.
 
 ## Categories
 
@@ -17,7 +17,7 @@
 | [Video Generation, Animation, Audio & 3D](#video-generation-animation-audio--3d) | `video` | 22 |
 | [Image Generation, Visual Design, UI/UX & Docs](#image-generation-visual-design-uiux--docs) | `image-design` | 66 |
 | [Security, Compliance, Testing & Meta-Skills](#security-compliance-testing--meta-skills) | `security-meta` | 104 |
-| [Product, Marketing, SEO, Growth & Business](#product-marketing-seo-growth--business) | `product-marketing` | 181 |
+| [Product, Marketing, SEO, Growth & Business](#product-marketing-seo-growth--business) | `product-marketing` | 182 |
 
 ## Senior Software Engineering & Architecture
 
@@ -1142,6 +1142,7 @@
 | [`linkedin-profile`](./skills/linkedin-profile/SKILL.md) | Use when auditing or rewriting a LinkedIn profile (headline, About, experience, Featured). Scores the headline with hea… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `98L / 4.7 KiB` | `scripts (3)` | `MIT` |
 | [`linkedin-skills`](./skills/linkedin-skills/SKILL.md) | Use for any organic LinkedIn growth request (strategy, profile, posts, cadence, outreach, analytics). Checks it against… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `100L / 5.1 KiB` | `scripts (2)` | `MIT` |
 | [`linkedin-strategy`](./skills/linkedin-strategy/SKILL.md) | Build a LinkedIn plan rather than a post: content pillars, positioning, a sustainable cadence, whether to start a newsl… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `99L / 4.7 KiB` | `scripts (3)` | `MIT` |
+| [`llms-txt`](./skills/llms-txt/SKILL.md) | Generate and maintain llms.txt and llms-full.txt — the emerging standard telling LLM-powered crawlers what content matt… | [`akii-technologies-ltd/akii-seo-ai-search-optimizer`](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer) | `community` | `88L / 6.8 KiB` | prompt | `MIT` |
 | [`local-seo-manager`](./skills/local-seo-manager/SKILL.md) | Use for any local business's Google Business Profile, Maps ranking, service-area pages, citations or review replies, be… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `304L / 12.6 KiB` | `scripts (3)` | `MIT` |
 | [`ma-playbook`](./skills/ma-playbook/SKILL.md) | Buy a company or sell yours: diligence, valuation, terms, integration. Use whenever M&A or an exit comes up. | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `117L / 5.8 KiB` | prompt | `MIT` |
 | [`market-research`](./skills/market-research/SKILL.md) | Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attributio… | [`affaan-m/everything-claude-code`](https://github.com/affaan-m/everything-claude-code) | `community` | `91L / 3.7 KiB` | prompt | `MIT` |

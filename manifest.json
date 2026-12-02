@@ -6338,6 +6338,23 @@
           "category": "programming"
         }
       ]
+    },
+    {
+      "repo": "akii-technologies-ltd/akii-seo-ai-search-optimizer",
+      "branch": "main",
+      "license": "MIT",
+      "source_type": "community",
+      "direct_install": false,
+      "skills": [
+        {
+          "src": "skills/llms-txt",
+          "dest": "llms-txt",
+          "category": "product-marketing"
+        }
+      ],
+      "commit": "1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8",
+      "commit_date": "2026-12-02",
+      "synced_at": "2026-12-02"
     }
   ]
 }

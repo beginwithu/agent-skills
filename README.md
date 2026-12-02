@@ -1,8 +1,8 @@
 # Agent Skills Collection
 
-[![Skills](https://img.shields.io/badge/Skills-1148-4f46e5?style=for-the-badge&labelColor=21262d&logo=markdown&logoColor=white)](./CATALOG.md) [![Categories](https://img.shields.io/badge/Categories-12-30363d?style=for-the-badge&labelColor=21262d&logo=bookstack&logoColor=a5b4fc)](#catalog-overview) [![Sources](https://img.shields.io/badge/Sources-35-30363d?style=for-the-badge&labelColor=21262d&logo=git&logoColor=38bdf8)](./SOURCES.md) [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) [![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)
+[![Skills](https://img.shields.io/badge/Skills-1149-4f46e5?style=for-the-badge&labelColor=21262d&logo=markdown&logoColor=white)](./CATALOG.md) [![Categories](https://img.shields.io/badge/Categories-12-30363d?style=for-the-badge&labelColor=21262d&logo=bookstack&logoColor=a5b4fc)](#catalog-overview) [![Sources](https://img.shields.io/badge/Sources-36-30363d?style=for-the-badge&labelColor=21262d&logo=git&logoColor=38bdf8)](./SOURCES.md) [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) [![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)
 
-1148 installable open-source `SKILL.md` skills collected from 35 MIT and Apache-2.0 repositories, plus 2 local ones. Each upstream repository is tagged `official`, `curated`, or `community` so you can tell first-party vendor skills apart from large community repositories.
+1149 installable open-source `SKILL.md` skills collected from 36 MIT and Apache-2.0 repositories, plus 2 local ones. Each upstream repository is tagged `official`, `curated`, or `community` so you can tell first-party vendor skills apart from large community repositories.
 
 Works with Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI, and other agents that follow the [Agent Skills](https://agentskills.io) format.
 
@@ -129,7 +129,7 @@ Browse the full per-skill tables (with tier, size, and script counts) in [CATALO
 | [Video Generation, Animation, Audio & 3D](./CATALOG.md#video-generation-animation-audio--3d) | `video` | 22 |
 | [Image Generation, Visual Design, UI/UX & Docs](./CATALOG.md#image-generation-visual-design-uiux--docs) | `image-design` | 66 |
 | [Security, Compliance, Testing & Meta-Skills](./CATALOG.md#security-compliance-testing--meta-skills) | `security-meta` | 104 |
-| [Product, Marketing, SEO, Growth & Business](./CATALOG.md#product-marketing-seo-growth--business) | `product-marketing` | 181 |
+| [Product, Marketing, SEO, Growth & Business](./CATALOG.md#product-marketing-seo-growth--business) | `product-marketing` | 182 |
 
 ## Local reference guides
 

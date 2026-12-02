@@ -4,7 +4,7 @@
     "name": "beginwithu"
   },
   "metadata": {
-    "description": "1148 MIT/Apache-2.0 open-source Agent Skills with automated static checks, grouped into 5 lean presets and 12 categories.",
+    "description": "1149 MIT/Apache-2.0 open-source Agent Skills with automated static checks, grouped into 5 lean presets and 12 categories.",
     "pluginRoot": "./"
   },
   "plugins": [
@@ -1217,6 +1217,7 @@
         "./skills/linkedin-profile",
         "./skills/linkedin-skills",
         "./skills/linkedin-strategy",
+        "./skills/llms-txt",
         "./skills/local-seo-manager",
         "./skills/ma-playbook",
         "./skills/market-research",
