@@ -33,4 +33,5 @@ jobs:
       - name: Check generated docs for drift
         run: |
           python3 scripts/sync-skills.py --docs-only
-          git diff --exit-code README.md CATALOG.md SOURCES.md .claude-plugin/marketplace.json
+          git diff --exit-code README.md CATALOG.md SOURCES.md .claude-plugin/marketplace.json .cursor-plugin/marketplace.json .agents/plugins/marketplace.json plugins/
+          test -z "$(git ls-files --others --exclude-standard plugins/)"

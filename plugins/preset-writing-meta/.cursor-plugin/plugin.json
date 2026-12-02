@@ -1,0 +1,22 @@
+{
+  "name": "preset-writing-meta",
+  "displayName": "Docs, Writing and Skill Authoring",
+  "description": "Prose humanizer, AGENTS.md authoring, skill authoring, and doc co-authoring.",
+  "version": "1.0.0",
+  "author": {
+    "name": "beginwithu"
+  },
+  "homepage": "https://beginwithu.github.io/agent-skills/",
+  "repository": "https://github.com/beginwithu/agent-skills",
+  "license": "Apache-2.0 OR MIT",
+  "keywords": [
+    "agent-skills",
+    "preset",
+    "writing-meta",
+    "humanizer",
+    "agents-md",
+    "skill-writer",
+    "doc-coauthoring"
+  ],
+  "skills": "./skills/"
+}

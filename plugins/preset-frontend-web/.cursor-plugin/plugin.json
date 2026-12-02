@@ -1,0 +1,22 @@
+{
+  "name": "preset-frontend-web",
+  "displayName": "Frontend and Web Performance",
+  "description": "React patterns, React performance, Core Web Vitals, TypeScript tooling, code simplification, and web app testing.",
+  "version": "1.0.0",
+  "author": {
+    "name": "beginwithu"
+  },
+  "homepage": "https://beginwithu.github.io/agent-skills/",
+  "repository": "https://github.com/beginwithu/agent-skills",
+  "license": "Apache-2.0 OR MIT",
+  "keywords": [
+    "agent-skills",
+    "preset",
+    "frontend-web",
+    "react-patterns",
+    "react-performance",
+    "web-perf",
+    "antfu"
+  ],
+  "skills": "./skills/"
+}

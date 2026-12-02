@@ -569,6 +569,182 @@ def category_anchor(title: str) -> str:
     return re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
 
 
+def generate_preset_plugins(
+    manifest: dict,
+    root: Path = ROOT,
+    skills_dir: Path = SKILLS_DIR,
+) -> tuple[int, int]:
+    """Generate Cursor and Codex marketplaces plus per-preset plugin bundles under plugins/."""
+    presets: dict[str, dict] = manifest.get("presets", {})
+    skill_licenses: dict[str, str] = {}
+    for loc in manifest.get("local_skills", []):
+        skill_licenses[loc["dest"]] = loc.get("license", "MIT")
+    for src in manifest.get("sources", []):
+        lic = src.get("license", "MIT")
+        for entry in src.get("skills", []):
+            skill_licenses[entry["dest"]] = lic
+
+    plugins_root = root / "plugins"
+    plugins_root.mkdir(parents=True, exist_ok=True)
+
+    cursor_entries: list[dict] = []
+    codex_entries: list[dict] = []
+    expected_plugin_dirs: set[str] = set()
+    total_bundled_skills = 0
+
+    for pid, pdata in presets.items():
+        plugin_name = f"preset-{pid}"
+        title = pdata.get("title", pid)
+        desc = pdata.get("description", "")
+        valid_skills = [
+            sk
+            for sk in pdata.get("skills", [])
+            if (skills_dir / sk / "SKILL.md").is_file()
+        ]
+        if not valid_skills:
+            continue
+
+        expected_plugin_dirs.add(plugin_name)
+        pdir = plugins_root / plugin_name
+        pskills_dir = pdir / "skills"
+        pskills_dir.mkdir(parents=True, exist_ok=True)
+
+        # Remove stale skills inside this preset bundle and sync each skill cleanly
+        expected_skill_names = set(valid_skills)
+        for existing in list(pskills_dir.iterdir()):
+            if existing.name not in expected_skill_names:
+                if existing.is_dir() and not existing.is_symlink():
+                    shutil.rmtree(existing)
+                else:
+                    existing.unlink()
+
+        licenses_used: set[str] = set()
+        for sk in valid_skills:
+            licenses_used.add(skill_licenses.get(sk, "MIT"))
+            src_sk = skills_dir / sk
+            dst_sk = pskills_dir / sk
+            if dst_sk.exists() or dst_sk.is_symlink():
+                if dst_sk.is_dir() and not dst_sk.is_symlink():
+                    shutil.rmtree(dst_sk)
+                else:
+                    dst_sk.unlink()
+            shutil.copytree(src_sk, dst_sk, ignore=IGNORE_PATTERNS)
+            total_bundled_skills += 1
+
+        lic_expr = (
+            next(iter(licenses_used))
+            if len(licenses_used) == 1
+            else " OR ".join(sorted(licenses_used))
+        )
+        keywords = ["agent-skills", "preset", pid] + valid_skills[:4]
+
+        cursor_manifest = {
+            "name": plugin_name,
+            "displayName": title,
+            "description": desc,
+            "version": "1.0.0",
+            "author": {"name": "beginwithu"},
+            "homepage": "https://beginwithu.github.io/agent-skills/",
+            "repository": "https://github.com/beginwithu/agent-skills",
+            "license": lic_expr,
+            "keywords": keywords,
+            "skills": "./skills/",
+        }
+        cdir = pdir / ".cursor-plugin"
+        cdir.mkdir(parents=True, exist_ok=True)
+        (cdir / "plugin.json").write_text(
+            json.dumps(cursor_manifest, indent=2) + "\n", encoding="utf-8"
+        )
+
+        codex_manifest = {
+            "name": plugin_name,
+            "version": "1.0.0",
+            "description": desc,
+            "author": {
+                "name": "beginwithu",
+                "url": "https://github.com/beginwithu",
+            },
+            "homepage": "https://beginwithu.github.io/agent-skills/",
+            "repository": "https://github.com/beginwithu/agent-skills",
+            "license": lic_expr,
+            "keywords": keywords,
+            "skills": "./skills/",
+            "interface": {
+                "displayName": title,
+                "shortDescription": short_desc(desc, limit=90),
+                "longDescription": desc,
+                "developerName": "beginwithu",
+                "category": "Developer Tools",
+                "capabilities": ["Interactive", "Read", "Write"],
+                "websiteURL": "https://beginwithu.github.io/agent-skills/",
+                "brandColor": "#10B981",
+                "screenshots": [],
+            },
+        }
+        xdir = pdir / ".codex-plugin"
+        xdir.mkdir(parents=True, exist_ok=True)
+        (xdir / "plugin.json").write_text(
+            json.dumps(codex_manifest, indent=2) + "\n", encoding="utf-8"
+        )
+
+        cursor_entries.append(
+            {
+                "name": plugin_name,
+                "source": f"plugins/{plugin_name}",
+                "description": f"{title}: {desc}",
+            }
+        )
+        codex_entries.append(
+            {
+                "name": plugin_name,
+                "source": {
+                    "source": "local",
+                    "path": f"./plugins/{plugin_name}",
+                },
+                "policy": {
+                    "installation": "AVAILABLE",
+                    "authentication": "ON_INSTALL",
+                },
+                "category": "Developer Tools",
+            }
+        )
+
+    # Prune obsolete preset plugin directories
+    for existing in list(plugins_root.iterdir()):
+        if existing.name not in expected_plugin_dirs:
+            if existing.is_dir() and not existing.is_symlink():
+                shutil.rmtree(existing)
+            else:
+                existing.unlink()
+
+    cursor_mp_dir = root / ".cursor-plugin"
+    cursor_mp_dir.mkdir(parents=True, exist_ok=True)
+    cursor_marketplace = {
+        "name": "beginwithu-agent-skills",
+        "owner": {"name": "beginwithu"},
+        "metadata": {
+            "description": f"{len(cursor_entries)} lean MIT/Apache-2.0 starter presets (4 to 6 skills each) from beginwithu/agent-skills.",
+        },
+        "plugins": cursor_entries,
+    }
+    (cursor_mp_dir / "marketplace.json").write_text(
+        json.dumps(cursor_marketplace, indent=2) + "\n", encoding="utf-8"
+    )
+
+    codex_mp_dir = root / ".agents" / "plugins"
+    codex_mp_dir.mkdir(parents=True, exist_ok=True)
+    codex_marketplace = {
+        "name": "beginwithu-agent-skills",
+        "interface": {"displayName": "Agent Skills Presets"},
+        "plugins": codex_entries,
+    }
+    (codex_mp_dir / "marketplace.json").write_text(
+        json.dumps(codex_marketplace, indent=2) + "\n", encoding="utf-8"
+    )
+
+    return (len(cursor_entries), total_bundled_skills)
+
+
 def generate_docs(manifest: dict) -> None:
     categories: dict[str, str] = manifest["categories"]
     presets: dict[str, dict] = manifest.get("presets", {})
@@ -834,14 +1010,24 @@ def generate_docs(manifest: dict) -> None:
         "./scripts/install.sh --target claude --category server-maintenance --force",
         "```",
         "",
-        "### Option 3: Claude Code plugin marketplace",
+        "### Option 3: Plugin marketplaces (Claude Code, Cursor, and Codex)",
         "",
-        "Install one of the lean `preset-*` packs first. Full category plugins include dozens of skills and are better suited for browsing than loading all at once.",
+        "This repository publishes native plugin marketplaces for all three clients:",
+        "",
+        "- Claude Code (`.claude-plugin/marketplace.json`): includes all 5 lean `preset-*` packs plus 12 full category plugins. Install one lean preset first instead of loading a full category.",
+        "- Cursor (`.cursor-plugin/marketplace.json`): publishes the 5 lean `preset-*` packs under `plugins/` for Team and custom GitHub marketplaces.",
+        "- OpenAI Codex (`.agents/plugins/marketplace.json`): publishes the same 5 lean `preset-*` packs under `plugins/`.",
         "",
         "```bash",
+        "# Claude Code",
         "/plugin marketplace add beginwithu/agent-skills",
         "/plugin install preset-core-swe@beginwithu-agent-skills",
+        "",
+        "# OpenAI Codex",
+        "codex plugin marketplace add beginwithu/agent-skills",
         "```",
+        "",
+        "In Cursor, add `https://github.com/beginwithu/agent-skills` as a GitHub plugin marketplace source to install any of the 5 `preset-*` plugins, or use `npx skills add beginwithu/agent-skills --skill <name>` for single skills.",
         "",
         "## Official vendor repos",
         "",
@@ -982,9 +1168,11 @@ def generate_docs(manifest: dict) -> None:
     (mp_dir / "marketplace.json").write_text(
         json.dumps(marketplace, indent=2) + "\n", encoding="utf-8"
     )
+    preset_bundle_count, bundled_skill_count = generate_preset_plugins(manifest)
     print(
-        f"[docs] Generated README.md, CATALOG.md, SOURCES.md, and .claude-plugin/marketplace.json "
-        f"({total_skills} skills, {len(presets)} presets, {cat_plugin_count} category groups)."
+        f"[docs] Generated README.md, CATALOG.md, SOURCES.md, Claude/Cursor/Codex marketplaces, "
+        f"and {preset_bundle_count} preset plugin bundles ({bundled_skill_count} skills bundled; "
+        f"{total_skills} total skills, {cat_plugin_count} category groups)."
     )
 
 

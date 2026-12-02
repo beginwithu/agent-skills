@@ -1,0 +1,37 @@
+{
+  "name": "preset-core-swe",
+  "version": "1.0.0",
+  "description": "Spec writing, TDD, root-cause debugging, code review, pre-merge verification, and git worktrees.",
+  "author": {
+    "name": "beginwithu",
+    "url": "https://github.com/beginwithu"
+  },
+  "homepage": "https://beginwithu.github.io/agent-skills/",
+  "repository": "https://github.com/beginwithu/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "preset",
+    "core-swe",
+    "spec-driven-development",
+    "test-driven-development",
+    "systematic-debugging",
+    "code-review-and-quality"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Core Software Engineering",
+    "shortDescription": "Spec writing, TDD, root-cause debugging, code review, pre-merge verification, and git wor\u2026",
+    "longDescription": "Spec writing, TDD, root-cause debugging, code review, pre-merge verification, and git worktrees.",
+    "developerName": "beginwithu",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://beginwithu.github.io/agent-skills/",
+    "brandColor": "#10B981",
+    "screenshots": []
+  }
+}

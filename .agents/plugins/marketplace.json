@@ -1,0 +1,68 @@
+{
+  "name": "beginwithu-agent-skills",
+  "interface": {
+    "displayName": "Agent Skills Presets"
+  },
+  "plugins": [
+    {
+      "name": "preset-core-swe",
+      "source": {
+        "source": "local",
+        "path": "./plugins/preset-core-swe"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "preset-frontend-web",
+      "source": {
+        "source": "local",
+        "path": "./plugins/preset-frontend-web"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "preset-backend-data",
+      "source": {
+        "source": "local",
+        "path": "./plugins/preset-backend-data"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "preset-linux-ops",
+      "source": {
+        "source": "local",
+        "path": "./plugins/preset-linux-ops"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "preset-writing-meta",
+      "source": {
+        "source": "local",
+        "path": "./plugins/preset-writing-meta"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
