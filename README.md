@@ -131,12 +131,6 @@ Browse the full per-skill tables (with tier, size, and script counts) in [CATALO
 | [Security, Compliance, Testing & Meta-Skills](./CATALOG.md#security-compliance-testing--meta-skills) | `security-meta` | 104 |
 | [Product, Marketing, SEO, Growth & Business](./CATALOG.md#product-marketing-seo-growth--business) | `product-marketing` | 182 |
 
-## Local reference guides
-
-Standalone reference notes stored outside `skills/` (not counted as installable `SKILL.md` skills):
-
-- [`dwl`](./docs/dwl/): Complete dwl Wayland compositor and C hacking reference guides (skill_dwl.md & skill-C.md).
-
 ## Upstream updates and validation
 
 Every third-party skill is tracked in [manifest.json](./manifest.json) with its upstream repo, path, tier, pinned commit SHA, and sync date.

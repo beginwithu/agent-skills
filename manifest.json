@@ -164,14 +164,7 @@
       "azure-identity-py"
     ]
   },
-  "reference_guides": [
-    {
-      "name": "dwl",
-      "path": "docs/dwl",
-      "license": "MIT",
-      "description": "Complete dwl Wayland compositor and C hacking reference guides (skill_dwl.md & skill-C.md)."
-    }
-  ],
+  "reference_guides": [],
   "local_skills": [
     {
       "dest": "humanizer",
