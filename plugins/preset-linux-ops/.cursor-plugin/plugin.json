@@ -1,0 +1,22 @@
+{
+  "name": "preset-linux-ops",
+  "displayName": "Linux and Server Operations",
+  "description": "Linux sysctl tuning, troubleshooting, security analysis, server hardening, Compose patterns, and observability.",
+  "version": "1.0.0",
+  "author": {
+    "name": "beginwithu"
+  },
+  "homepage": "https://beginwithu.github.io/agent-skills/",
+  "repository": "https://github.com/beginwithu/agent-skills",
+  "license": "Apache-2.0 OR MIT",
+  "keywords": [
+    "agent-skills",
+    "preset",
+    "linux-ops",
+    "linux-sysctl-tuning",
+    "linux-troubleshooting",
+    "linux-security-analysis",
+    "server-security-init"
+  ],
+  "skills": "./skills/"
+}

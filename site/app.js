@@ -80,6 +80,8 @@
         return "Installs single skills directly without cloning this repository.";
       case "claude-plugin":
         return "Run this once in Claude Code, then copy any preset command below.";
+      case "codex-plugin":
+        return "Adds the 5 lean presets via .agents/plugins/marketplace.json in Codex.";
       case "claude":
         return "Symlinks selected skills into ~/.claude/skills via install.sh.";
       case "antigravity":
@@ -103,6 +105,9 @@
     if (agent === "claude-plugin") {
       return `/plugin marketplace add ${repo}`;
     }
+    if (agent === "codex-plugin") {
+      return `codex plugin marketplace add ${repo}`;
+    }
     return `./scripts/install.sh --target ${agent} --preset core-swe`;
   }
 
@@ -118,6 +123,9 @@
     if (state.agent === "claude-plugin") {
       return `/plugin install ${preset.plugin_name}@beginwithu-agent-skills`;
     }
+    if (state.agent === "codex-plugin") {
+      return `codex plugin marketplace add ${repo}`;
+    }
     if (state.agent === "npx") {
       const flags = preset.skills.map((s) => `--skill ${s}`).join(" ");
       return `npx skills add ${repo} ${flags}`;
@@ -127,7 +135,11 @@
 
   function buildSkillCommand(skill) {
     const repo = state.data ? state.data.repo : "beginwithu/agent-skills";
-    if (state.agent === "npx" || state.agent === "claude-plugin") {
+    if (
+      state.agent === "npx" ||
+      state.agent === "claude-plugin" ||
+      state.agent === "codex-plugin"
+    ) {
       return `npx skills add ${repo} --skill ${skill.name}`;
     }
     return `./scripts/install.sh --target ${state.agent} --skill ${skill.name}`;

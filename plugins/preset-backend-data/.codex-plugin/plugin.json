@@ -1,0 +1,37 @@
+{
+  "name": "preset-backend-data",
+  "version": "1.0.0",
+  "description": "API design, Postgres best practices, migrations, error handling, Docker builds, and security review.",
+  "author": {
+    "name": "beginwithu",
+    "url": "https://github.com/beginwithu"
+  },
+  "homepage": "https://beginwithu.github.io/agent-skills/",
+  "repository": "https://github.com/beginwithu/agent-skills",
+  "license": "Apache-2.0 OR MIT",
+  "keywords": [
+    "agent-skills",
+    "preset",
+    "backend-data",
+    "api-and-interface-design",
+    "supabase-postgres-best-practices",
+    "database-migrations",
+    "error-handling"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Backend, APIs and Databases",
+    "shortDescription": "API design, Postgres best practices, migrations, error handling, Docker builds, and secur\u2026",
+    "longDescription": "API design, Postgres best practices, migrations, error handling, Docker builds, and security review.",
+    "developerName": "beginwithu",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://beginwithu.github.io/agent-skills/",
+    "brandColor": "#10B981",
+    "screenshots": []
+  }
+}

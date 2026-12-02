@@ -1,0 +1,36 @@
+{
+  "name": "beginwithu-agent-skills",
+  "owner": {
+    "name": "beginwithu"
+  },
+  "metadata": {
+    "description": "5 lean MIT/Apache-2.0 starter presets (4 to 6 skills each) from beginwithu/agent-skills."
+  },
+  "plugins": [
+    {
+      "name": "preset-core-swe",
+      "source": "plugins/preset-core-swe",
+      "description": "Core Software Engineering: Spec writing, TDD, root-cause debugging, code review, pre-merge verification, and git worktrees."
+    },
+    {
+      "name": "preset-frontend-web",
+      "source": "plugins/preset-frontend-web",
+      "description": "Frontend and Web Performance: React patterns, React performance, Core Web Vitals, TypeScript tooling, code simplification, and web app testing."
+    },
+    {
+      "name": "preset-backend-data",
+      "source": "plugins/preset-backend-data",
+      "description": "Backend, APIs and Databases: API design, Postgres best practices, migrations, error handling, Docker builds, and security review."
+    },
+    {
+      "name": "preset-linux-ops",
+      "source": "plugins/preset-linux-ops",
+      "description": "Linux and Server Operations: Linux sysctl tuning, troubleshooting, security analysis, server hardening, Compose patterns, and observability."
+    },
+    {
+      "name": "preset-writing-meta",
+      "source": "plugins/preset-writing-meta",
+      "description": "Docs, Writing and Skill Authoring: Prose humanizer, AGENTS.md authoring, skill authoring, and doc co-authoring."
+    }
+  ]
+}

@@ -670,6 +670,66 @@ class TestBuildSiteData(unittest.TestCase):
             self.assertEqual(len(data["skills"]), expected_total)
             self.assertEqual(len(data["presets"]), len(manifest.get("presets", {})))
 
+    def test_generate_preset_plugins_cursor_and_codex_manifests(self) -> None:
+        import json
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            sdir = root / "skills"
+            (sdir / "alpha").mkdir(parents=True)
+            (sdir / "alpha" / "SKILL.md").write_text(
+                "---\nname: alpha\ndescription: Alpha skill\n---\nBody\n",
+                encoding="utf-8",
+            )
+            (sdir / "alpha" / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+
+            manifest = {
+                "presets": {
+                    "starter": {
+                        "title": "Starter Pack",
+                        "description": "One starter skill.",
+                        "skills": ["alpha"],
+                    }
+                },
+                "local_skills": [],
+                "sources": [
+                    {
+                        "repo": "vendor/skills",
+                        "license": "MIT",
+                        "skills": [{"src": "skills/alpha", "dest": "alpha", "category": "db"}],
+                    }
+                ],
+            }
+
+            bundle_count, skill_count = SYNC.generate_preset_plugins(
+                manifest, root=root, skills_dir=sdir
+            )
+            self.assertEqual(bundle_count, 1)
+            self.assertEqual(skill_count, 1)
+
+            cursor_mp = json.loads(
+                (root / ".cursor-plugin" / "marketplace.json").read_text(encoding="utf-8")
+            )
+            codex_mp = json.loads(
+                (root / ".agents" / "plugins" / "marketplace.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(cursor_mp["plugins"][0]["name"], "preset-starter")
+            self.assertEqual(cursor_mp["plugins"][0]["source"], "plugins/preset-starter")
+            self.assertEqual(codex_mp["plugins"][0]["name"], "preset-starter")
+            self.assertEqual(
+                codex_mp["plugins"][0]["source"],
+                {"source": "local", "path": "./plugins/preset-starter"},
+            )
+            self.assertTrue(
+                (root / "plugins" / "preset-starter" / ".cursor-plugin" / "plugin.json").is_file()
+            )
+            self.assertTrue(
+                (root / "plugins" / "preset-starter" / ".codex-plugin" / "plugin.json").is_file()
+            )
+            self.assertTrue(
+                (root / "plugins" / "preset-starter" / "skills" / "alpha" / "SKILL.md").is_file()
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -91,14 +91,24 @@ cd agent-skills
 ./scripts/install.sh --target claude --category server-maintenance --force
 ```
 
-### Option 3: Claude Code plugin marketplace
+### Option 3: Plugin marketplaces (Claude Code, Cursor, and Codex)
 
-Install one of the lean `preset-*` packs first. Full category plugins include dozens of skills and are better suited for browsing than loading all at once.
+This repository publishes native plugin marketplaces for all three clients:
+
+- Claude Code (`.claude-plugin/marketplace.json`): includes all 5 lean `preset-*` packs plus 12 full category plugins. Install one lean preset first instead of loading a full category.
+- Cursor (`.cursor-plugin/marketplace.json`): publishes the 5 lean `preset-*` packs under `plugins/` for Team and custom GitHub marketplaces.
+- OpenAI Codex (`.agents/plugins/marketplace.json`): publishes the same 5 lean `preset-*` packs under `plugins/`.
 
 ```bash
+# Claude Code
 /plugin marketplace add beginwithu/agent-skills
 /plugin install preset-core-swe@beginwithu-agent-skills
+
+# OpenAI Codex
+codex plugin marketplace add beginwithu/agent-skills
 ```
+
+In Cursor, add `https://github.com/beginwithu/agent-skills` as a GitHub plugin marketplace source to install any of the 5 `preset-*` plugins, or use `npx skills add beginwithu/agent-skills --skill <name>` for single skills.
 
 ## Official vendor repos
 
