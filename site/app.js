@@ -23,6 +23,8 @@
     statPrompt: document.getElementById("stat-prompt"),
     agentSelect: document.getElementById("agent-select"),
     agentHint: document.getElementById("agent-hint"),
+    quickstartCmd: document.getElementById("quickstart-cmd"),
+    quickstartCopy: document.getElementById("quickstart-copy"),
     presetsGrid: document.getElementById("presets-grid"),
     searchInput: document.getElementById("search-input"),
     tierPills: document.getElementById("tier-pills"),
@@ -30,6 +32,7 @@
     typeSelect: document.getElementById("type-select"),
     sortSelect: document.getElementById("sort-select"),
     resetFilters: document.getElementById("reset-filters"),
+    emptyReset: document.getElementById("empty-reset"),
     resultMeta: document.getElementById("result-meta"),
     catalogError: document.getElementById("catalog-error"),
     emptyState: document.getElementById("empty-state"),
@@ -76,20 +79,38 @@
       case "npx":
         return "Installs single skills directly without cloning this repository.";
       case "claude-plugin":
-        return "Run /plugin marketplace add beginwithu/agent-skills once inside Claude Code.";
+        return "Run this once in Claude Code, then copy any preset command below.";
       case "claude":
-        return "Local install.sh symlink command for ~/.claude/skills.";
+        return "Symlinks selected skills into ~/.claude/skills via install.sh.";
       case "antigravity":
-        return "Local install.sh symlink command for Antigravity.";
+        return "Symlinks selected skills for Antigravity via install.sh.";
       case "cursor":
-        return "Local install.sh symlink command for Cursor.";
+        return "Symlinks selected skills for Cursor via install.sh.";
       case "codex":
-        return "Local install.sh symlink command for OpenAI Codex.";
+        return "Symlinks selected skills for OpenAI Codex via install.sh.";
       case "gemini":
-        return "Local install.sh symlink command for Gemini CLI.";
+        return "Symlinks selected skills for Gemini CLI via install.sh.";
       default:
         return "";
     }
+  }
+
+  function buildQuickstartCommand(agent) {
+    const repo = state.data ? state.data.repo : "beginwithu/agent-skills";
+    if (agent === "npx") {
+      return `npx skills add ${repo}`;
+    }
+    if (agent === "claude-plugin") {
+      return `/plugin marketplace add ${repo}`;
+    }
+    return `./scripts/install.sh --target ${agent} --preset core-swe`;
+  }
+
+  function updateQuickstart() {
+    const cmd = buildQuickstartCommand(state.agent);
+    els.quickstartCmd.textContent = cmd;
+    els.quickstartCmd.title = cmd;
+    els.agentHint.textContent = getAgentHint(state.agent);
   }
 
   function buildPresetCommand(preset) {
@@ -119,11 +140,22 @@
     return node;
   }
 
+  function syncThemeAria() {
+    const current = document.documentElement.getAttribute("data-theme");
+    const prefersLight =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: light)").matches;
+    const isLight = current === "light" || (!current && prefersLight);
+    els.themeToggle.setAttribute("aria-pressed", String(isLight));
+    els.themeToggle.title = isLight ? "Switch to dark theme" : "Switch to light theme";
+  }
+
   function initTheme() {
     const saved = localStorage.getItem("agent-skills-theme");
     if (saved === "light" || saved === "dark") {
       document.documentElement.setAttribute("data-theme", saved);
     }
+    syncThemeAria();
     els.themeToggle.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
       const prefersLight =
@@ -134,6 +166,7 @@
       const next = isCurrentlyLight ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("agent-skills-theme", next);
+      syncThemeAria();
     });
   }
 
@@ -168,6 +201,17 @@
     }
   }
 
+  function resetAllFilters() {
+    state.query = "";
+    state.tier = "all";
+    state.category = "all";
+    state.type = "all";
+    state.sort = "tier";
+    state.visibleCount = PAGE_SIZE;
+    syncFilterControls();
+    applyFilters();
+  }
+
   function renderStats() {
     const stats = state.data.stats;
     els.statTotal.textContent = stats.total_skills.toLocaleString();
@@ -179,8 +223,9 @@
 
   function renderCategoryOptions() {
     els.categorySelect.replaceChildren();
-    els.categorySelect.appendChild(el("option", "", "All categories"));
-    els.categorySelect.firstChild.value = "all";
+    const allOpt = el("option", "", "All categories");
+    allOpt.value = "all";
+    els.categorySelect.appendChild(allOpt);
     for (const cat of state.data.categories) {
       const opt = el("option", "", `${cat.title} (${cat.count})`);
       opt.value = cat.id;
@@ -411,9 +456,13 @@
   function bindEvents() {
     els.agentSelect.addEventListener("change", () => {
       state.agent = els.agentSelect.value;
-      els.agentHint.textContent = getAgentHint(state.agent);
+      updateQuickstart();
       renderPresets();
       applyFilters();
+    });
+
+    els.quickstartCopy.addEventListener("click", () => {
+      copyText(buildQuickstartCommand(state.agent), "install command");
     });
 
     els.searchInput.addEventListener("input", () => {
@@ -449,16 +498,8 @@
       applyFilters();
     });
 
-    els.resetFilters.addEventListener("click", () => {
-      state.query = "";
-      state.tier = "all";
-      state.category = "all";
-      state.type = "all";
-      state.sort = "tier";
-      state.visibleCount = PAGE_SIZE;
-      syncFilterControls();
-      applyFilters();
-    });
+    els.resetFilters.addEventListener("click", resetAllFilters);
+    els.emptyReset.addEventListener("click", resetAllFilters);
 
     els.loadMore.addEventListener("click", () => {
       state.visibleCount += PAGE_SIZE;
@@ -480,7 +521,7 @@
   async function init() {
     initTheme();
     readQueryParams();
-    els.agentHint.textContent = getAgentHint(state.agent);
+    updateQuickstart();
 
     try {
       const res = await fetch("./catalog.json");
@@ -496,6 +537,7 @@
       return;
     }
 
+    updateQuickstart();
     renderStats();
     renderCategoryOptions();
     renderPresets();

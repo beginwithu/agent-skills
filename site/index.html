@@ -14,13 +14,34 @@
       content="Security-scanned MIT and Apache-2.0 SKILL.md catalog with lean starter presets for Claude Code, Antigravity, Codex, Cursor, and Gemini CLI."
     />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/beginwithu/agent-skills/main/assets/social-preview.png"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#catalog">Skip to skill catalog</a>
+
     <header class="topbar">
       <div class="container topbar-inner">
         <a class="brand" href="./">
-          <span class="brand-mark" aria-hidden="true">AS</span>
+          <img
+            src="./favicon.svg"
+            alt=""
+            width="30"
+            height="30"
+            class="brand-logo"
+          />
           <span class="brand-name">Agent Skills</span>
         </a>
         <nav class="topnav" aria-label="Primary">
@@ -42,12 +63,68 @@
           >
           <button
             id="theme-toggle"
-            class="btn btn-sm btn-ghost"
+            class="icon-btn"
             type="button"
-            aria-label="Toggle color theme"
-            title="Toggle light or dark theme"
+            aria-label="Toggle light and dark theme"
+            title="Switch light / dark theme"
           >
-            Theme
+            <svg
+              class="theme-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <!-- Vertical split line -->
+              <line
+                x1="12"
+                y1="2.75"
+                x2="12"
+                y2="21.25"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                opacity="0.45"
+              />
+              <!-- Left half: sun semicircle + rays -->
+              <path
+                d="M12 7.5A4.5 4.5 0 0 0 12 16.5Z"
+                fill="currentColor"
+              />
+              <line
+                x1="2.75"
+                y1="12"
+                x2="5"
+                y2="12"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <line
+                x1="5.4"
+                y1="5.4"
+                x2="7.1"
+                y2="7.1"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <line
+                x1="5.4"
+                y1="18.6"
+                x2="7.1"
+                y2="16.9"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <!-- Right half: crescent moon -->
+              <path
+                d="M14.2 6.8A5.4 5.4 0 1 1 14.2 17.2A4.1 4.1 0 1 0 14.2 6.8Z"
+                fill="currentColor"
+              />
+            </svg>
           </button>
         </nav>
       </div>
@@ -55,54 +132,60 @@
 
     <main>
       <section class="hero">
-        <div class="container">
-          <div class="hero-kicker">
-            <span class="dot"></span>
-            <span>MIT / Apache-2.0</span>
-            <span class="sep">/</span>
-            <span>Static AST &amp; prompt-injection checked</span>
-            <span class="sep">/</span>
-            <span>Cross-agent SKILL.md</span>
-          </div>
-          <h1>Searchable Agent Skills Catalog</h1>
-          <p class="hero-lead">
-            Open-source <code>SKILL.md</code> skills collected from official vendor repos and curated collections. Pick a 4 to 6 skill starter preset or install single skills without bloating your agent context.
-          </p>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Agent Skills Catalog</h1>
+            <p class="hero-lead">
+              Open-source <code>SKILL.md</code> skills from official vendor repos and curated collections. Every skill passes MIT/Apache-2.0 license verification and static AST plus prompt-injection checks.
+            </p>
 
-          <div class="stats-row" id="stats-row" aria-live="polite">
-            <div class="stat-pill">
-              <strong id="stat-total">...</strong>
-              <span>installable skills</span>
-            </div>
-            <div class="stat-pill">
-              <strong id="stat-official">...</strong>
-              <span>official vendor skills</span>
-            </div>
-            <div class="stat-pill">
-              <strong id="stat-sources">...</strong>
-              <span>upstream repos</span>
-            </div>
-            <div class="stat-pill">
-              <strong id="stat-prompt">...</strong>
-              <span>prompt-only skills</span>
-            </div>
+            <dl class="stats-strip" aria-live="polite">
+              <div class="stat-item">
+                <dt>Installable skills</dt>
+                <dd id="stat-total">...</dd>
+              </div>
+              <div class="stat-item">
+                <dt>Official vendor</dt>
+                <dd id="stat-official">...</dd>
+              </div>
+              <div class="stat-item">
+                <dt>Upstream repos</dt>
+                <dd id="stat-sources">...</dd>
+              </div>
+              <div class="stat-item">
+                <dt>Prompt only</dt>
+                <dd id="stat-prompt">...</dd>
+              </div>
+            </dl>
           </div>
 
-          <div class="agent-bar">
-            <label for="agent-select">Install commands for:</label>
-            <select id="agent-select" aria-label="Target agent for copy commands">
-              <option value="npx">npx skills (no clone)</option>
-              <option value="claude-plugin">Claude Code (/plugin)</option>
-              <option value="claude">Claude Code (install.sh)</option>
-              <option value="antigravity">Antigravity (install.sh)</option>
-              <option value="cursor">Cursor (install.sh)</option>
-              <option value="codex">OpenAI Codex (install.sh)</option>
-              <option value="gemini">Gemini CLI (install.sh)</option>
-            </select>
-            <span class="agent-hint" id="agent-hint">
-              Copies single-skill commands that work without cloning this repo.
-            </span>
-          </div>
+          <aside class="quickstart-panel" aria-label="Install target selector">
+            <div class="quickstart-head">
+              <label for="agent-select">Target agent</label>
+              <select id="agent-select" aria-label="Target agent for copy commands">
+                <option value="npx">npx skills (no clone)</option>
+                <option value="claude-plugin">Claude Code (/plugin)</option>
+                <option value="claude">Claude Code (install.sh)</option>
+                <option value="antigravity">Antigravity (install.sh)</option>
+                <option value="cursor">Cursor (install.sh)</option>
+                <option value="codex">OpenAI Codex (install.sh)</option>
+                <option value="gemini">Gemini CLI (install.sh)</option>
+              </select>
+            </div>
+            <div class="quickstart-cmd-row">
+              <code id="quickstart-cmd">npx skills add beginwithu/agent-skills</code>
+              <button
+                id="quickstart-copy"
+                class="btn btn-sm btn-primary"
+                type="button"
+              >
+                Copy
+              </button>
+            </div>
+            <p class="agent-hint" id="agent-hint">
+              Installs single skills directly without cloning this repository.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -112,7 +195,7 @@
             <div>
               <h2>Lean starter presets</h2>
               <p>
-                Loading dozens of overlapping skills hurts trigger accuracy and wastes context. Start with one small preset below.
+                Loading dozens of overlapping skills wastes context and lowers trigger accuracy. Start with one 4 to 6 skill preset.
               </p>
             </div>
           </div>
@@ -139,6 +222,7 @@
               <input
                 id="search-input"
                 type="search"
+                aria-label="Search skills"
                 placeholder="Search skills, descriptions, or repos (e.g. postgres, docker, debug)..."
                 autocomplete="off"
                 spellcheck="false"
@@ -177,8 +261,14 @@
           </div>
 
           <div id="catalog-error" class="notice error hidden" role="alert"></div>
-          <div id="empty-state" class="notice hidden">
-            No skills match your current filters. Try clearing the search box or switching to All tiers.
+          <div id="empty-state" class="notice empty-notice hidden" role="status">
+            <div>
+              <strong>No skills match these filters.</strong>
+              <p>Try clearing the search query or switching back to all tiers.</p>
+            </div>
+            <button type="button" id="empty-reset" class="btn btn-sm btn-outline">
+              Clear filters
+            </button>
           </div>
 
           <div class="skills-grid" id="skills-grid"></div>
@@ -199,7 +289,7 @@
               <span class="vendors-summary-note" id="vendors-count"></span>
             </summary>
             <p class="vendors-desc">
-              Vendored skills here sync twice a week for official repos. If you only need one fast-moving SDK, install directly from the vendor repo below.
+              Official vendor skills sync twice a week here. If you only need one fast-moving SDK, install directly from the vendor repository.
             </p>
             <div class="table-wrap">
               <table class="vendors-table">
