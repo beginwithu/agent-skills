@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/beginwithu/agent-skills/security/advisories/new
+    about: Report malicious payloads, prompt injection, or scanner bypasses privately.
+  - name: Browse the web catalog
+    url: https://beginwithu.github.io/agent-skills/
+    about: Search existing skills by tier, category, or prompt-only status before requesting a new one.

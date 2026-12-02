@@ -1,35 +1,55 @@
 # Agent Skills Collection
 
-[![Skills](https://img.shields.io/badge/Skills-1149-4f46e5?style=for-the-badge&labelColor=21262d&logo=markdown&logoColor=white)](./CATALOG.md) [![Categories](https://img.shields.io/badge/Categories-12-30363d?style=for-the-badge&labelColor=21262d&logo=bookstack&logoColor=a5b4fc)](#catalog-overview) [![Sources](https://img.shields.io/badge/Sources-36-30363d?style=for-the-badge&labelColor=21262d&logo=git&logoColor=38bdf8)](./SOURCES.md) [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) [![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)
+[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Browse_&_Search-4f46e5?style=for-the-badge&labelColor=21262d&logo=googlechrome&logoColor=white)](https://beginwithu.github.io/agent-skills/) [![Skills](https://img.shields.io/badge/Skills-1149-30363d?style=for-the-badge&labelColor=21262d&logo=markdown&logoColor=a5b4fc)](./CATALOG.md) [![Sources](https://img.shields.io/badge/Sources-36-30363d?style=for-the-badge&labelColor=21262d&logo=git&logoColor=38bdf8)](./SOURCES.md) [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) [![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)
 
-1149 installable open-source `SKILL.md` skills collected from 36 MIT and Apache-2.0 repositories, plus 2 local ones. Each upstream repository is tagged `official`, `curated`, or `community` so you can tell first-party vendor skills apart from large community repositories.
+1149 installable open-source `SKILL.md` skills collected from 36 MIT and Apache-2.0 repositories, plus 2 local ones. Every skill passes automated static security and license checks, carries an `official`, `curated`, or `community` source tier, and installs individually or through 4 to 6 skill starter presets to keep agent context lean.
 
-Works with Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI, and other agents that follow the [Agent Skills](https://agentskills.io) format.
+Works with Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI, and other agents that follow the [Agent Skills](https://agentskills.io) format. Browse and filter every skill in the [interactive web catalog](https://beginwithu.github.io/agent-skills/) or in [CATALOG.md](./CATALOG.md).
+
+![Terminal demo showing search, inspect, and lean preset installation](./assets/terminal-demo.svg)
 
 ## How this catalog is organized
 
 - Every third-party skill is MIT or Apache-2.0, keeps its original `LICENSE` file (checked automatically during sync and CI), and is pinned to an upstream commit SHA and sync date in [manifest.json](./manifest.json) and [SOURCES.md](./SOURCES.md).
-- Sources are grouped into three tiers: `official` (vendor repos such as Cloudflare, Stripe, Supabase, Docker, and Anthropic), `curated` (focused author collections), and `community` (large multi-domain repos), plus `local`.
-- [CATALOG.md](./CATALOG.md) lists all skills with their tier, `SKILL.md` size (lines and KiB), and whether they are `prompt` only or bundle executable `scripts (N)`.
-- Start with a 4 to 6 skill preset via `./scripts/install.sh --preset <id>` or pick individual skills with `--skill <name>`. Having more than 10 active skills (including already installed ones) or overwriting non-symlink directories requires `--force`.
+- Sources are grouped into three tiers: `official` (vendor repos such as Microsoft, Cloudflare, Stripe, Supabase, Sentry, Docker, and Anthropic), `curated` (focused author collections), and `community` (large multi-domain repos), plus `local`.
+- [CATALOG.md](./CATALOG.md) and the [web catalog](https://beginwithu.github.io/agent-skills/) list every skill with its tier, `SKILL.md` size (lines and KiB), and whether it is `prompt` only or bundles executable `scripts (N)`.
+- Start with a 4 to 6 skill preset or pick individual skills. Having more than 10 active skills (including already installed ones) or overwriting non-symlink directories requires `--force` in `./scripts/install.sh`.
 
 ## Start here: lean presets
 
-Loading dozens of overlapping skills into `~/.claude/skills` (or another agent folder) bloats context and makes descriptions compete for trigger priority. Start with one small preset below, or pick a few individual skills.
+Loading dozens of overlapping skills into `~/.claude/skills` (or another agent folder) bloats context and makes descriptions compete for trigger priority. Start with one small preset below, or pick a few individual skills in the [web catalog](https://beginwithu.github.io/agent-skills/).
 
-| Preset | Skills | Covers | Local install |
-| :--- | :---: | :--- | :--- |
-| `preset-core-swe` | 6 | Spec writing, TDD, root-cause debugging, code review, pre-merge verification, and git worktrees. | `./scripts/install.sh --target claude --preset core-swe` |
-| `preset-frontend-web` | 6 | React patterns, React performance, Core Web Vitals, TypeScript tooling, code simplification, and web app testing. | `./scripts/install.sh --target claude --preset frontend-web` |
-| `preset-backend-data` | 6 | API design, Postgres best practices, migrations, error handling, Docker builds, and security review. | `./scripts/install.sh --target claude --preset backend-data` |
-| `preset-linux-ops` | 6 | Linux sysctl tuning, troubleshooting, security analysis, server hardening, Compose patterns, and observability. | `./scripts/install.sh --target claude --preset linux-ops` |
-| `preset-writing-meta` | 4 | Prose humanizer, AGENTS.md authoring, skill authoring, and doc co-authoring. | `./scripts/install.sh --target claude --preset writing-meta` |
+In Claude Code, run `/plugin marketplace add beginwithu/agent-skills` once, then install a preset without cloning this repository. On other agents, install individual skills with `npx skills add beginwithu/agent-skills --skill <name>` or use `./scripts/install.sh` after cloning.
+
+| Preset | Skills | Covers | Claude Code (no clone) | Local (`install.sh`) |
+| :--- | :---: | :--- | :--- | :--- |
+| `preset-core-swe` | 6 | Spec writing, TDD, root-cause debugging, code review, pre-merge verification, and git worktrees. | `/plugin install preset-core-swe@beginwithu-agent-skills` | `./scripts/install.sh --target claude --preset core-swe` |
+| `preset-frontend-web` | 6 | React patterns, React performance, Core Web Vitals, TypeScript tooling, code simplification, and web app testing. | `/plugin install preset-frontend-web@beginwithu-agent-skills` | `./scripts/install.sh --target claude --preset frontend-web` |
+| `preset-backend-data` | 6 | API design, Postgres best practices, migrations, error handling, Docker builds, and security review. | `/plugin install preset-backend-data@beginwithu-agent-skills` | `./scripts/install.sh --target claude --preset backend-data` |
+| `preset-linux-ops` | 6 | Linux sysctl tuning, troubleshooting, security analysis, server hardening, Compose patterns, and observability. | `/plugin install preset-linux-ops@beginwithu-agent-skills` | `./scripts/install.sh --target claude --preset linux-ops` |
+| `preset-writing-meta` | 4 | Prose humanizer, AGENTS.md authoring, skill authoring, and doc co-authoring. | `/plugin install preset-writing-meta@beginwithu-agent-skills` | `./scripts/install.sh --target claude --preset writing-meta` |
+
+## Example workflow: what a preset changes
+
+With `preset-core-swe` active (6 skills, no overlapping duplicates), asking an agent to fix a flaky bug or add a new endpoint follows an explicit loop instead of jumping straight to guesses:
+
+1. `spec-driven-development` frames the scope and edge cases before editing code.
+2. `test-driven-development` writes a failing reproduction test first.
+3. `systematic-debugging` traces the root cause before applying a fix.
+4. `code-review-and-quality` and `verification-before-completion` run fresh checks and verify output before reporting done.
+
+## How to choose skills
+
+- Pick `official` skills first for vendor SDKs and cloud platforms (Cloudflare, Stripe, Supabase, Prisma, Sentry, Docker, Microsoft Azure).
+- Pick `curated` skills for general engineering workflows (debugging, planning, React performance, API design).
+- Filter by `--prompt-only` (or the Prompt only filter on the web catalog) when you want Markdown instructions with zero executable scripts.
+- Avoid enabling multiple skills from the same overlap group. Running `./scripts/install.sh --info <name>` shows overlap warnings, estimated token size, and bundled scripts before you install.
 
 ## Quick install
 
-### Option 1: Universal Skills CLI (`npx skills`)
+### Option 1: Universal Skills CLI (`npx skills`, no clone)
 
-Install one skill at a time without cloning the full repository, or open the interactive picker to browse presets and categories:
+Install one skill at a time without cloning the full repository, or open the interactive picker to browse:
 
 ```bash
 # Install a single skill (recommended)
@@ -41,7 +61,7 @@ npx skills add beginwithu/agent-skills
 
 ### Option 2: Local installer (`install.sh`)
 
-Clone the repo, search or inspect skills first, then symlink (default) or copy only what you use. Supported targets: `claude`, `antigravity`, `codex`, `cursor`, `gemini`, or `--dir <path>`.
+Clone the repo, search or inspect skills first, then symlink (default) or copy only what you use. Supported targets: `claude`, `antigravity`, `codex`, `cursor`, `gemini`, or `--dir <path>`. Requires Bash (native on Linux and macOS; use WSL or Git Bash on Windows, or use `npx skills` above).
 
 ```bash
 git clone https://github.com/beginwithu/agent-skills.git
@@ -110,11 +130,11 @@ Vendored skills in this repository update through scheduled per-tier sync pull r
 
 `scripts/validate-skills.py` runs static checks on every commit and sync PR: strict PyYAML frontmatter parsing, recursive `LICENSE` and package-metadata checks against `manifest.json`, symlink rejection, local link checks, and a 5 MiB file size cap. For security, it detects executable scripts by folder, extension, shebang, or `+x` bit, inspects Python AST (dynamic `eval`/`exec`, `getattr`, `os.system`/`popen`/`exec*`/`spawn*`, `pty.spawn`, `asyncio.create_subprocess_shell`, unsafe `subprocess` calls, unsafe deserialization via `pickle`/`marshal`/`joblib`/`dill`/`shelve`/`torch.load`/`numpy.load`/`yaml.load`, and `SyntaxError` under `scripts/`), checks JS/TS/PowerShell/Ruby/Perl/shell patterns, and scans `SKILL.md`, scripts, markdown, and text data files for hidden Unicode and prompt-injection strings.
 
-Static checks catch common risky patterns, though they cannot guarantee a skill is safe. Read `SKILL.md` and any bundled `scripts/` before enabling a skill from an unfamiliar source, or run `./scripts/install.sh --info <name>` to inspect size, freshness, scripts, and remote install commands first.
+Static checks catch common risky patterns, though they cannot guarantee a skill is safe. Read `SKILL.md` and any bundled `scripts/` before enabling a skill from an unfamiliar source, or run `./scripts/install.sh --info <name>` to inspect size, freshness, scripts, and remote install commands first. See [SECURITY.md](./SECURITY.md) to report a compromised upstream skill, license mismatch, or scanner bypass.
 
 ## Catalog overview
 
-Browse the full per-skill tables (with tier, size, and script counts) in [CATALOG.md](./CATALOG.md):
+Browse the full per-skill tables (with tier, size, and script counts) in the [web catalog](https://beginwithu.github.io/agent-skills/) or in [CATALOG.md](./CATALOG.md):
 
 | Category | ID | Skills |
 | :--- | :--- | :---: |
@@ -147,9 +167,10 @@ python3 scripts/sync-skills.py --repo obra/superpowers
 python3 scripts/sync-skills.py --docs-only --prune
 ```
 
-Run the validator and automated test suite locally:
+Run the validator, static site builder, and automated test suite locally:
 
 ```bash
+python3 scripts/build-site-data.py
 python3 scripts/validate-skills.py
 python3 -m unittest discover -s tests -v
 ```
@@ -159,8 +180,7 @@ The workflow in [`.github/workflows/sync-upstream.yml`](./.github/workflows/sync
 ## Contributing
 
 Want to add a useful MIT or Apache-2.0 skill?
-1. Add the upstream repository (`source_type`, `license`, `skills`) to [manifest.json](./manifest.json).
-2. Run `python3 scripts/sync-skills.py`, `python3 scripts/validate-skills.py`, and `python3 -m unittest discover -s tests -v`.
-3. Open a pull request.
+- Quickest path: open a [skill request issue](https://github.com/beginwithu/agent-skills/issues/new?template=request-skill.yml) with the upstream repository URL and license.
+- Direct PR path: add the upstream repository (`source_type`, `license`, `skills`) to [manifest.json](./manifest.json), run `python3 scripts/sync-skills.py`, `python3 scripts/validate-skills.py`, and `python3 -m unittest discover -s tests -v`, then open a pull request.
 
 See [SOURCES.md](./SOURCES.md) for pinned commit SHAs, sync dates, and per-skill license attribution.

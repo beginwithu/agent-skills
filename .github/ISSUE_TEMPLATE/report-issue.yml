@@ -1,0 +1,35 @@
+name: Report a skill or tooling issue
+description: Report a broken skill, license mismatch, installer bug, or scanner false positive.
+title: "[Issue] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For sensitive security issues or active malicious payloads, please use [Private Vulnerability Reporting](https://github.com/beginwithu/agent-skills/security/advisories/new) instead of a public issue.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Skill content or broken link
+        - License mismatch
+        - Installer (scripts/install.sh)
+        - Validator or sync script
+        - Web catalog
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Affected skill or file path
+      placeholder: skills/example-skill/SKILL.md
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and reproduction steps
+      description: Include exact commands, OS, and error output if relevant.
+    validations:
+      required: true

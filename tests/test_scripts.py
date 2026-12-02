@@ -26,6 +26,7 @@ def load_module(name: str, path: Path):
 
 VAL = load_module("validate_skills", ROOT / "scripts" / "validate-skills.py")
 SYNC = load_module("sync_skills", ROOT / "scripts" / "sync-skills.py")
+SITE = load_module("build_site_data", ROOT / "scripts" / "build-site-data.py")
 
 
 class TestValidateSkillsSecurity(unittest.TestCase):
@@ -582,6 +583,87 @@ class TestInstallShCLI(unittest.TestCase):
         res = self.run_install("--info", "commit-craft")
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn("assets/hooks/pre-commit", res.stdout)
+
+
+class TestBuildSiteData(unittest.TestCase):
+    def test_build_catalog_data_synthetic_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            sdir = Path(td) / "skills"
+            (sdir / "alpha-official").mkdir(parents=True)
+            (sdir / "alpha-official" / "SKILL.md").write_text(
+                "---\nname: alpha-official\ndescription: Official Postgres guide\n---\nBody\n",
+                encoding="utf-8",
+            )
+            (sdir / "beta-local" / "scripts").mkdir(parents=True)
+            (sdir / "beta-local" / "SKILL.md").write_text(
+                "---\nname: beta-local\ndescription: Local helper\n---\nBody\n",
+                encoding="utf-8",
+            )
+            (sdir / "beta-local" / "scripts" / "run.py").write_text(
+                "print('ok')\n", encoding="utf-8"
+            )
+
+            manifest = {
+                "categories": {"db": "Databases", "meta": "Meta"},
+                "presets": {
+                    "starter": {
+                        "title": "Starter",
+                        "description": "Two starter skills.",
+                        "skills": ["alpha-official", "beta-local"],
+                    }
+                },
+                "local_skills": [
+                    {"dest": "beta-local", "category": "meta", "license": "MIT"}
+                ],
+                "sources": [
+                    {
+                        "repo": "vendor/skills",
+                        "source_type": "official",
+                        "license": "Apache-2.0",
+                        "commit": "abcdef1234567890",
+                        "commit_date": "2026-12-01",
+                        "direct_install": True,
+                        "skills": [{"src": "skills/alpha", "dest": "alpha-official", "category": "db"}],
+                    }
+                ],
+            }
+
+            data = SITE.build_catalog_data(manifest, skills_dir=sdir)
+            self.assertEqual(data["stats"]["total_skills"], 2)
+            self.assertEqual(data["stats"]["official_count"], 1)
+            self.assertEqual(data["stats"]["local_skills"], 1)
+            self.assertEqual(data["stats"]["prompt_only_count"], 1)
+            self.assertEqual(data["stats"]["with_scripts_count"], 1)
+            self.assertEqual(len(data["official_repos"]), 1)
+            self.assertEqual(data["official_repos"][0]["direct_install"], "npx skills add vendor/skills")
+            self.assertEqual(data["presets"][0]["plugin_name"], "preset-starter")
+            # Official tier sorts before local tier
+            self.assertEqual(data["skills"][0]["name"], "alpha-official")
+            self.assertEqual(data["skills"][0]["commit"], "abcdef1234")
+            self.assertEqual(data["skills"][1]["scripts"], 1)
+
+    def test_build_site_data_cli_against_repo_manifest(self) -> None:
+        import json
+
+        with tempfile.TemporaryDirectory() as td:
+            out_path = Path(td) / "catalog.json"
+            res = subprocess.run(
+                ["python3", str(ROOT / "scripts" / "build-site-data.py"), "--output", str(out_path)],
+                cwd=str(ROOT),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertTrue(out_path.is_file())
+            data = json.loads(out_path.read_text(encoding="utf-8"))
+            manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+            expected_total = len(manifest.get("local_skills", [])) + sum(
+                len(s.get("skills", [])) for s in manifest.get("sources", [])
+            )
+            self.assertEqual(data["stats"]["total_skills"], expected_total)
+            self.assertEqual(len(data["skills"]), expected_total)
+            self.assertEqual(len(data["presets"]), len(manifest.get("presets", {})))
 
 
 if __name__ == "__main__":

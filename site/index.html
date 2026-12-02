@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Skills Collection | Security-scanned SKILL.md catalog</title>
+    <meta
+      name="description"
+      content="Searchable catalog of MIT and Apache-2.0 SKILL.md agent skills with automated static checks, source tiers, and lean starter presets for Claude Code, Antigravity, Codex, Cursor, and Gemini CLI."
+    />
+    <meta property="og:title" content="Agent Skills Collection" />
+    <meta
+      property="og:description"
+      content="Security-scanned MIT and Apache-2.0 SKILL.md catalog with lean starter presets for Claude Code, Antigravity, Codex, Cursor, and Gemini CLI."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">AS</span>
+          <span class="brand-name">Agent Skills</span>
+        </a>
+        <nav class="topnav" aria-label="Primary">
+          <a href="#presets">Presets</a>
+          <a href="#catalog">Catalog</a>
+          <a href="#vendors">Vendor repos</a>
+          <a
+            href="https://github.com/beginwithu/agent-skills/blob/main/SECURITY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Security</a
+          >
+          <a
+            class="btn btn-sm btn-outline"
+            href="https://github.com/beginwithu/agent-skills"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <button
+            id="theme-toggle"
+            class="btn btn-sm btn-ghost"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle light or dark theme"
+          >
+            Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-kicker">
+            <span class="dot"></span>
+            <span>MIT / Apache-2.0</span>
+            <span class="sep">/</span>
+            <span>Static AST &amp; prompt-injection checked</span>
+            <span class="sep">/</span>
+            <span>Cross-agent SKILL.md</span>
+          </div>
+          <h1>Searchable Agent Skills Catalog</h1>
+          <p class="hero-lead">
+            Open-source <code>SKILL.md</code> skills collected from official vendor repos and curated collections. Pick a 4 to 6 skill starter preset or install single skills without bloating your agent context.
+          </p>
+
+          <div class="stats-row" id="stats-row" aria-live="polite">
+            <div class="stat-pill">
+              <strong id="stat-total">...</strong>
+              <span>installable skills</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="stat-official">...</strong>
+              <span>official vendor skills</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="stat-sources">...</strong>
+              <span>upstream repos</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="stat-prompt">...</strong>
+              <span>prompt-only skills</span>
+            </div>
+          </div>
+
+          <div class="agent-bar">
+            <label for="agent-select">Install commands for:</label>
+            <select id="agent-select" aria-label="Target agent for copy commands">
+              <option value="npx">npx skills (no clone)</option>
+              <option value="claude-plugin">Claude Code (/plugin)</option>
+              <option value="claude">Claude Code (install.sh)</option>
+              <option value="antigravity">Antigravity (install.sh)</option>
+              <option value="cursor">Cursor (install.sh)</option>
+              <option value="codex">OpenAI Codex (install.sh)</option>
+              <option value="gemini">Gemini CLI (install.sh)</option>
+            </select>
+            <span class="agent-hint" id="agent-hint">
+              Copies single-skill commands that work without cloning this repo.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="presets">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Lean starter presets</h2>
+              <p>
+                Loading dozens of overlapping skills hurts trigger accuracy and wastes context. Start with one small preset below.
+              </p>
+            </div>
+          </div>
+          <div class="presets-grid" id="presets-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="catalog">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Browse all skills</h2>
+              <p>
+                Filter by trust tier, category, or script footprint. Press <kbd>/</kbd> anywhere to search.
+              </p>
+            </div>
+            <div class="result-meta" id="result-meta" aria-live="polite">
+              Loading catalog...
+            </div>
+          </div>
+
+          <div class="controls" role="region" aria-label="Catalog filters">
+            <div class="search-wrap">
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search skills, descriptions, or repos (e.g. postgres, docker, debug)..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <div class="filter-row">
+              <div class="tier-pills" id="tier-pills" role="group" aria-label="Filter by source tier">
+                <button type="button" class="pill active" data-tier="all">All tiers</button>
+                <button type="button" class="pill" data-tier="official">Official</button>
+                <button type="button" class="pill" data-tier="curated">Curated</button>
+                <button type="button" class="pill" data-tier="community">Community</button>
+                <button type="button" class="pill" data-tier="local">Local</button>
+              </div>
+
+              <div class="select-group">
+                <select id="category-select" aria-label="Filter by category">
+                  <option value="all">All categories</option>
+                </select>
+                <select id="type-select" aria-label="Filter by script type">
+                  <option value="all">Prompt + scripts</option>
+                  <option value="prompt">Prompt only</option>
+                  <option value="scripts">With scripts</option>
+                </select>
+                <select id="sort-select" aria-label="Sort skills">
+                  <option value="tier">Sort: Official first</option>
+                  <option value="name">Sort: Name (A-Z)</option>
+                  <option value="smallest">Sort: Smallest SKILL.md</option>
+                  <option value="largest">Sort: Largest SKILL.md</option>
+                </select>
+                <button type="button" id="reset-filters" class="btn btn-sm btn-ghost">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="catalog-error" class="notice error hidden" role="alert"></div>
+          <div id="empty-state" class="notice hidden">
+            No skills match your current filters. Try clearing the search box or switching to All tiers.
+          </div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+
+          <div class="load-more-wrap">
+            <button type="button" id="load-more" class="btn btn-outline hidden">
+              Show more skills
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="vendors">
+        <div class="container">
+          <details class="vendors-box">
+            <summary>
+              <span class="vendors-summary-title">Official vendor repositories (direct install)</span>
+              <span class="vendors-summary-note" id="vendors-count"></span>
+            </summary>
+            <p class="vendors-desc">
+              Vendored skills here sync twice a week for official repos. If you only need one fast-moving SDK, install directly from the vendor repo below.
+            </p>
+            <div class="table-wrap">
+              <table class="vendors-table">
+                <thead>
+                  <tr>
+                    <th>Vendor repository</th>
+                    <th>Skills here</th>
+                    <th>Last synced</th>
+                    <th>License</th>
+                    <th>Direct install</th>
+                  </tr>
+                </thead>
+                <tbody id="vendors-tbody"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>beginwithu/agent-skills</strong>
+          <span class="sep">|</span>
+          <span id="footer-updated">Synced from manifest.json</span>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://github.com/beginwithu/agent-skills/blob/main/SOURCES.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Sources &amp; Licenses</a
+          >
+          <a
+            href="https://github.com/beginwithu/agent-skills/blob/main/SECURITY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Security</a
+          >
+          <a
+            href="https://github.com/beginwithu/agent-skills/issues/new/choose"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Request a skill</a
+          >
+          <a
+            href="https://agentskills.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Agent Skills spec</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
