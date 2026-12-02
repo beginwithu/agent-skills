@@ -139,6 +139,8 @@ def scan_nested_licenses(skill_dir: Path, dest_name: str) -> list[str]:
         if not fpath.is_file():
             continue
         rel = fpath.relative_to(skill_dir)
+        if ".git" in rel.parts:
+            continue
         rel_s = rel.as_posix()
         fname_lo = fpath.name.lower()
 
@@ -250,6 +252,9 @@ def check_no_symlinks(src_dir: Path, label: str = "") -> None:
     """Reject any symlink inside an upstream skill directory before copying."""
     root_resolved = src_dir.resolve()
     for p in src_dir.rglob("*"):
+        rel_parts = p.relative_to(src_dir).parts
+        if ".git" in rel_parts:
+            continue
         if p.is_symlink():
             rel = p.relative_to(src_dir).as_posix()
             raise RuntimeError(
@@ -476,7 +481,10 @@ def sync_source(
         ]
         for entry in skills:
             src_rel = entry["src"].strip("/")
-            sparse_rules.append(f"/{src_rel}/")
+            if src_rel in ("", "."):
+                sparse_rules.append("/SKILL.md")
+            else:
+                sparse_rules.append(f"/{src_rel}/")
 
         sparse_file = tmp_path / ".git" / "info" / "sparse-checkout"
         sparse_file.write_text("\n".join(sparse_rules) + "\n", encoding="utf-8")
@@ -503,7 +511,7 @@ def sync_source(
                 raise RuntimeError(
                     f"Refusing to overwrite local skill '{dest_name}' from {repo}"
                 )
-            src_dir = tmp_path / src_rel
+            src_dir = tmp_path if src_rel in ("", ".") else tmp_path / src_rel
             if not src_dir.is_dir():
                 raise RuntimeError(
                     f"Missing upstream skill path '{src_rel}' in {repo}@{commit_sha[:10]}"
@@ -734,7 +742,7 @@ def generate_docs(manifest: dict) -> None:
         "[![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) "
         "[![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)",
         "",
-        f"{total_skills} installable open-source `SKILL.md` skills collected from {total_sources} MIT and Apache-2.0 repositories, plus {local_count} local ones. Every skill passes automated static security and license checks, carries an `official`, `curated`, or `community` source tier, and installs individually or through 4 to 6 skill starter presets to keep agent context lean.",
+        f"{total_skills} installable open-source `SKILL.md` skills collected from {total_sources} MIT and Apache-2.0 repositories, plus {local_count} local {'one' if local_count == 1 else 'ones'}. Every skill passes automated static security and license checks, carries an `official`, `curated`, or `community` source tier, and installs individually or through 4 to 6 skill starter presets to keep agent context lean.",
         "",
         "Works with Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI, and other agents that follow the [Agent Skills](https://agentskills.io) format. Browse and filter every skill in the [interactive web catalog](https://beginwithu.github.io/agent-skills/) or in [CATALOG.md](./CATALOG.md).",
         "",

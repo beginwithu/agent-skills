@@ -561,7 +561,12 @@ class TestInstallShCLI(unittest.TestCase):
             self.assertFalse(dangling.is_symlink())
 
     def test_list_skills_filters_and_conflicting_action_rejection(self) -> None:
-        res = self.run_install("--list-skills", "--tier", "local", "--prompt-only")
+        res = self.run_install("--list-skills", "--tier", "local")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("linux-desktop-max-perf", res.stdout)
+        self.assertNotIn("[community]", res.stdout)
+
+        res = self.run_install("--list-skills", "--tier", "curated", "--prompt-only")
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn("humanizer", res.stdout)
         self.assertNotIn("[community]", res.stdout)

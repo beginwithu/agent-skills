@@ -167,13 +167,6 @@
   "reference_guides": [],
   "local_skills": [
     {
-      "dest": "humanizer",
-      "category": "security-meta",
-      "license": "MIT",
-      "origin": "local",
-      "has_skill_md": true
-    },
-    {
       "dest": "linux-desktop-max-perf",
       "category": "linux-devops",
       "license": "MIT",
@@ -182,6 +175,23 @@
     }
   ],
   "sources": [
+    {
+      "repo": "blader/humanizer",
+      "branch": "main",
+      "license": "MIT",
+      "source_type": "curated",
+      "direct_install": false,
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "commit_date": "2026-11-19",
+      "synced_at": "2026-12-02",
+      "skills": [
+        {
+          "src": ".",
+          "dest": "humanizer",
+          "category": "security-meta"
+        }
+      ]
+    },
     {
       "repo": "alirezarezvani/claude-skills",
       "branch": "main",
