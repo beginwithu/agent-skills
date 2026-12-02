@@ -9,6 +9,8 @@ SKILLS_ROOT="$REPO_ROOT/skills"
 MAX_SAFE_SKILLS=10
 
 TARGET_DIR=""
+TARGET_SPECIFIED=false
+DIR_SPECIFIED=false
 MODE="symlink"
 INSTALL_ALL=false
 DRY_RUN=false
@@ -80,6 +82,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --target)
       require_arg "$1" "${2:-}"
+      TARGET_SPECIFIED=true
       case "${2:-}" in
         antigravity) TARGET_DIR="$HOME/.gemini/config/skills" ;;
         claude)      TARGET_DIR="$HOME/.claude/skills" ;;
@@ -95,6 +98,7 @@ while [[ $# -gt 0 ]]; do
       ;;
     --dir)
       require_arg "$1" "${2:-}"
+      DIR_SPECIFIED=true
       TARGET_DIR="${2:-}"
       shift 2
       ;;
@@ -181,7 +185,12 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# Reject conflicting action flags before executing any action
+# Reject conflicting destination and action flags before executing any action
+if $TARGET_SPECIFIED && $DIR_SPECIFIED; then
+  echo "Error: conflicting destination flags: specify either --target or --dir, not both." >&2
+  exit 1
+fi
+
 ACTION_MODES=()
 $LIST_PRESETS && ACTION_MODES+=("--list-presets")
 $LIST_CATEGORIES && ACTION_MODES+=("--list-categories")
@@ -346,6 +355,7 @@ for src in manifest.get("sources", []):
         items.append((entry["dest"], entry["category"], stype, repo))
 
 tier_order = {"local": 0, "official": 1, "curated": 2, "community": 3}
+tokens = [t for t in re.split(r"\s+", q.strip()) if t]
 wb_name_re = re.compile(rf"(?:^|[-_]){re.escape(q)}(?:$|[-_])")
 wb_text_re = re.compile(rf"\b{re.escape(q)}\b")
 
@@ -362,6 +372,7 @@ for name, cat, tier, repo in items:
     desc = read_desc(sdir / "SKILL.md")
     name_l = name.lower()
     other_l = f"{cat} {tier} {repo} {desc}".lower()
+    combined_l = f"{name_l} {other_l}"
 
     if name_l == q:
         rank = 0
@@ -369,10 +380,14 @@ for name, cat, tier, repo in items:
         rank = 1
     elif q in name_l:
         rank = 2
+    elif len(tokens) > 1 and all(tok in name_l for tok in tokens):
+        rank = 2
     elif wb_text_re.search(other_l):
         rank = 3
     elif q in other_l:
         rank = 4
+    elif len(tokens) > 1 and all(tok in combined_l for tok in tokens):
+        rank = 5
     else:
         continue
 
@@ -804,7 +819,7 @@ targets = sys.argv[5:]
 # Pre-flight check before mutating anything
 to_remove = []
 for name in targets:
-    if "/" in name or name in ("", ".", ".."):
+    if "/" in name or "\\" in name or name in ("", ".", ".."):
         print(f"Error: invalid skill name '{name}'.", file=sys.stderr)
         sys.exit(2)
     dst = target_dir / name
@@ -1109,6 +1124,11 @@ if scripted:
     )
 PY
 
+if [[ -z "$TARGET_DIR" || "$TARGET_DIR" == "/" ]]; then
+  echo "Error: unsafe target directory '$TARGET_DIR'." >&2
+  exit 1
+fi
+
 if ! $DRY_RUN; then
   mkdir -p "$TARGET_DIR"
 fi
@@ -1116,6 +1136,10 @@ fi
 COUNT=0
 while IFS= read -r skill; do
   [[ -z "$skill" ]] && continue
+  if [[ "$skill" == "." || "$skill" == ".." || "$skill" == */* || "$skill" == *\\* ]]; then
+    echo "Error: unsafe skill name '$skill'." >&2
+    exit 1
+  fi
   src_path="$SKILLS_ROOT/$skill"
   dst_path="$TARGET_DIR/$skill"
 

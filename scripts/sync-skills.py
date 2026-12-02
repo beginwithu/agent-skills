@@ -81,6 +81,7 @@ FRONTMATTER_LICENSE_ALLOWLIST: dict[str, str] = {
 }
 
 VALID_TIERS = ("official", "curated", "community")
+SAFE_DEST_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 IGNORE_PATTERNS = shutil.ignore_patterns(
     ".git",
@@ -246,6 +247,37 @@ def count_skill_scripts(skill_dir: Path) -> int:
         ):
             count += 1
     return count
+
+
+def validate_manifest_entry_paths(
+    dest_name: str, src_rel: str, repo_root: Path, repo_label: str = ""
+) -> Path:
+    """Validate manifest dest/src against path traversal and return resolved src_dir."""
+    if (
+        not dest_name
+        or not SAFE_DEST_RE.match(dest_name)
+        or ".." in dest_name
+        or "/" in dest_name
+        or "\\" in dest_name
+    ):
+        raise RuntimeError(
+            f"Unsafe manifest dest name '{dest_name}' in {repo_label or repo_root}"
+        )
+    if src_rel in ("", "."):
+        return repo_root
+    if src_rel.startswith("/") or "\\" in src_rel or ".." in Path(src_rel).parts:
+        raise RuntimeError(
+            f"Unsafe manifest src path '{src_rel}' in {repo_label or repo_root}"
+        )
+    root_resolved = repo_root.resolve()
+    src_dir = (repo_root / src_rel).resolve()
+    try:
+        src_dir.relative_to(root_resolved)
+    except ValueError as exc:
+        raise RuntimeError(
+            f"Manifest src path '{src_rel}' escapes cloned repository root in {repo_label or repo_root}"
+        ) from exc
+    return src_dir
 
 
 def check_no_symlinks(src_dir: Path, label: str = "") -> None:
@@ -505,13 +537,19 @@ def sync_source(
         # Stage all skills and verify paths/licenses before mutating skills/
         staged_entries: list[tuple[Path, str]] = []
         for entry in skills:
-            src_rel = entry["src"].strip("/")
-            dest_name = entry["dest"].strip("/")
+            raw_dest = entry.get("dest", "")
+            raw_src = entry.get("src", "")
+            src_rel = raw_src.strip("/")
+            dest_name = raw_dest.strip("/")
+            if raw_dest != dest_name:
+                raise RuntimeError(f"Unsafe manifest dest name '{raw_dest}' in {repo}")
             if dest_name in local_names:
                 raise RuntimeError(
                     f"Refusing to overwrite local skill '{dest_name}' from {repo}"
                 )
-            src_dir = tmp_path if src_rel in ("", ".") else tmp_path / src_rel
+            src_dir = validate_manifest_entry_paths(
+                dest_name, src_rel, tmp_path, repo_label=repo
+            )
             if not src_dir.is_dir():
                 raise RuntimeError(
                     f"Missing upstream skill path '{src_rel}' in {repo}@{commit_sha[:10]}"
@@ -622,13 +660,14 @@ def generate_preset_plugins(
         for sk in valid_skills:
             licenses_used.add(skill_licenses.get(sk, "MIT"))
             src_sk = skills_dir / sk
+            check_no_symlinks(src_sk, label=f"preset:{pid}:{sk}")
             dst_sk = pskills_dir / sk
             if dst_sk.exists() or dst_sk.is_symlink():
                 if dst_sk.is_dir() and not dst_sk.is_symlink():
                     shutil.rmtree(dst_sk)
                 else:
                     dst_sk.unlink()
-            shutil.copytree(src_sk, dst_sk, ignore=IGNORE_PATTERNS)
+            shutil.copytree(src_sk, dst_sk, symlinks=False, ignore=IGNORE_PATTERNS)
             total_bundled_skills += 1
 
         lic_expr = (

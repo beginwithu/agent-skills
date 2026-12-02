@@ -28,8 +28,7 @@ on:
         default: ""
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   plan:
@@ -94,6 +93,9 @@ jobs:
   sync:
     needs: plan
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     concurrency:
       group: sync-upstream-skills-${{ matrix.tier }}
       cancel-in-progress: false
