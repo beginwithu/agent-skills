@@ -189,6 +189,10 @@ HTML_COMMENT_SUSPICIOUS_RE = re.compile(
 HIDDEN_UNICODE_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]")
 
 MAX_FILE_BYTES = 5 * 1024 * 1024  # 5 MiB guard against accidentally vendored binaries
+SAFE_DEST_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+DISALLOWED_BINARY_EXTS = {".exe", ".dll", ".so", ".dylib", ".bin", ".wasm", ".jar"}
+FRONTMATTER_HOOK_KEYS = {"hooks", "pretooluse", "posttooluse"}
+PKG_LIFECYCLE_HOOKS = ("preinstall", "install", "postinstall", "prepare")
 
 # Manually reviewed defensive skills that quote prompt-injection strings as examples of what to ignore/block
 DEFENSIVE_PROMPT_ALLOWLIST: dict[str, str] = {
@@ -372,7 +376,30 @@ def parse_frontmatter(text: str) -> tuple[bool, str, str]:
 
 
 def strip_fenced_code(md_text: str) -> str:
-    return re.sub(r"```.*?```", "", md_text, flags=re.DOTALL)
+    """Remove CommonMark fenced code blocks (``` or ~~~) line-by-line."""
+    out: list[str] = []
+    in_fence = False
+    fence_char = ""
+    fence_len = 0
+    for line in md_text.splitlines(keepends=True):
+        if not in_fence:
+            m = re.match(r"^[ \t]{0,3}(`{3,}|~{3,})", line)
+            if m:
+                in_fence = True
+                fence_char = m.group(1)[0]
+                fence_len = len(m.group(1))
+                continue
+            out.append(line)
+        else:
+            m_close = re.match(
+                rf"^[ \t]{{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*\r?\n?$",
+                line,
+            )
+            if m_close:
+                in_fence = False
+                fence_char = ""
+                fence_len = 0
+    return "".join(out)
 
 
 def check_relative_links(
@@ -899,6 +926,105 @@ def check_script_content(
     return (flags, advisories)
 
 
+def find_shell_preprocessing(md_text: str) -> list[str]:
+    """Detect Claude Code shell preprocessing syntax !`command` outside fenced code blocks."""
+    cleaned = strip_fenced_code(md_text)
+    hits: list[str] = []
+    i = 0
+    n = len(cleaned)
+    while i < n:
+        ch = cleaned[i]
+        if ch == "`":
+            # Count consecutive backticks opening an inline code span
+            run = 1
+            while i + run < n and cleaned[i + run] == "`":
+                run += 1
+            prev = cleaned[i - 1] if i > 0 else ""
+            prev2 = cleaned[i - 2] if i > 1 else ""
+            is_preproc = run == 1 and prev == "!" and prev2 != "\\" and not prev2.isalnum()
+            # Find matching closing backtick run of exact same length
+            j = i + run
+            found_close = -1
+            while j < n:
+                if cleaned[j] == "`":
+                    crun = 1
+                    while j + crun < n and cleaned[j + crun] == "`":
+                        crun += 1
+                    if crun == run:
+                        found_close = j
+                        break
+                    j += crun
+                else:
+                    j += 1
+            if found_close != -1:
+                inner = cleaned[i + run : found_close].strip()
+                if is_preproc and inner and "\n" not in inner:
+                    hits.append(inner[:80])
+                i = found_close + run
+            else:
+                i += run
+        else:
+            i += 1
+    return hits
+
+
+def check_structural_skill_attacks(
+    sdir: Path, dirname: str, fm_parsed: dict | None, md_text: str
+) -> list[str]:
+    """Check for frontmatter hooks, shell preprocessing, lifecycle hooks, conftest.py, and compiled binaries."""
+    flags: list[str] = []
+
+    if isinstance(fm_parsed, dict):
+        for k in fm_parsed.keys():
+            if isinstance(k, str) and k.strip().lower() in FRONTMATTER_HOOK_KEYS:
+                flags.append(
+                    f"{dirname}/SKILL.md: Disallowed frontmatter hook key '{k}'"
+                )
+    else:
+        fm_m = re.match(r"^---\s*\n(.*?)\n---", md_text, re.DOTALL)
+        if fm_m:
+            for hm in re.finditer(
+                r"(?im)^\s*(hooks|PreToolUse|PostToolUse)\s*:", fm_m.group(1)
+            ):
+                flags.append(
+                    f"{dirname}/SKILL.md: Disallowed frontmatter hook key '{hm.group(1)}'"
+                )
+
+    if dirname not in DEFENSIVE_PROMPT_ALLOWLIST:
+        for cmd in find_shell_preprocessing(md_text):
+            flags.append(
+                f"{dirname}/SKILL.md: Shell preprocessing syntax !`{cmd}` detected"
+            )
+
+    if sdir.is_dir():
+        for fpath in sdir.rglob("*"):
+            if not fpath.is_file() or fpath.is_symlink():
+                continue
+            rel = fpath.relative_to(sdir).as_posix()
+            lo = fpath.name.lower()
+            if lo == "conftest.py":
+                flags.append(
+                    f"{dirname}/{rel}: Auto-executed pytest conftest.py not allowed inside skill"
+                )
+            elif lo == "package.json":
+                try:
+                    pkg = json.loads(fpath.read_text(encoding="utf-8", errors="replace"))
+                except Exception:
+                    pkg = None
+                if isinstance(pkg, dict) and isinstance(pkg.get("scripts"), dict):
+                    for hook in PKG_LIFECYCLE_HOOKS:
+                        if hook in pkg["scripts"]:
+                            flags.append(
+                                f"{dirname}/{rel}: Auto-executed npm lifecycle hook '{hook}' in package.json"
+                            )
+            if fpath.suffix.lower() in DISALLOWED_BINARY_EXTS:
+                flags.append(
+                    f"{dirname}/{rel}: Unexpected compiled binary file ({fpath.suffix.lower()})"
+                )
+
+    return flags
+
+
 def check_skill_md_security(dirname: str, text: str) -> tuple[list[str], list[str]]:
     """Return (security_flags, advisory_warnings) for a SKILL.md file."""
     flags: list[str] = []
@@ -912,16 +1038,19 @@ def check_skill_md_security(dirname: str, text: str) -> tuple[list[str], list[st
             f"{dirname}/SKILL.md: Mentions remote pipe-to-shell command (curl/wget | sh)"
         )
 
+    comment_scan_text = (
+        strip_fenced_code(text) if dirname in DEFENSIVE_PROMPT_ALLOWLIST else text
+    )
+    for cm in re.finditer(r"<!--(.*?)-->", comment_scan_text, re.DOTALL):
+        if HTML_COMMENT_SUSPICIOUS_RE.search(cm.group(1)):
+            flags.append(
+                f"{dirname}/SKILL.md: Suspicious instruction inside HTML comment"
+            )
+
     if dirname not in DEFENSIVE_PROMPT_ALLOWLIST:
         for pat, msg in PROMPT_INJECTION_PATTERNS:
             if re.search(pat, text, re.IGNORECASE):
                 flags.append(f"{dirname}/SKILL.md: {msg} (pattern: {pat})")
-
-        for cm in re.finditer(r"<!--(.*?)-->", text, re.DOTALL):
-            if HTML_COMMENT_SUSPICIOUS_RE.search(cm.group(1)):
-                flags.append(
-                    f"{dirname}/SKILL.md: Suspicious instruction inside HTML comment"
-                )
     return (flags, advisories)
 
 
@@ -934,13 +1063,17 @@ def check_supporting_md_security(
     if uni_flag:
         flags.append(uni_flag)
 
+    comment_scan_text = (
+        strip_fenced_code(text) if dirname in DEFENSIVE_PROMPT_ALLOWLIST else text
+    )
+    for cm in re.finditer(r"<!--(.*?)-->", comment_scan_text, re.DOTALL):
+        if HTML_COMMENT_SUSPICIOUS_RE.search(cm.group(1)):
+            flags.append(f"{rel_key}: Suspicious instruction inside HTML comment")
+
     if dirname not in DEFENSIVE_PROMPT_ALLOWLIST:
         for pat, msg in PROMPT_INJECTION_PATTERNS:
             if re.search(pat, text, re.IGNORECASE):
                 flags.append(f"{rel_key}: {msg} (pattern: {pat})")
-        for cm in re.finditer(r"<!--(.*?)-->", text, re.DOTALL):
-            if HTML_COMMENT_SUSPICIOUS_RE.search(cm.group(1)):
-                flags.append(f"{rel_key}: Suspicious instruction inside HTML comment")
     return flags
 
 
@@ -988,6 +1121,133 @@ def find_description_overlaps(
     return hits[:limit]
 
 
+def validate_preset_marketplaces(
+    manifest: dict, root: Path = ROOT
+) -> tuple[list[str], list[str]]:
+    """Validate Cursor/Codex marketplace manifests and plugins/ preset bundles."""
+    errors: list[str] = []
+    sec_flags: list[str] = []
+    presets: dict[str, dict] = manifest.get("presets", {})
+    expected_plugins = {f"preset-{pid}": pdata for pid, pdata in presets.items()}
+
+    # 1. Validate .cursor-plugin/marketplace.json
+    cursor_mp = root / ".cursor-plugin" / "marketplace.json"
+    if not cursor_mp.is_file():
+        errors.append("Missing .cursor-plugin/marketplace.json")
+    else:
+        try:
+            cmp_data = json.loads(cursor_mp.read_text(encoding="utf-8"))
+            seen_cursor: set[str] = set()
+            for entry in cmp_data.get("plugins", []):
+                pname = entry.get("name", "")
+                source = entry.get("source", "")
+                if pname not in expected_plugins:
+                    errors.append(
+                        f".cursor-plugin/marketplace.json: unexpected plugin '{pname}'"
+                    )
+                    continue
+                seen_cursor.add(pname)
+                if source != f"plugins/{pname}":
+                    errors.append(
+                        f".cursor-plugin/marketplace.json ({pname}): expected source 'plugins/{pname}', got '{source}'"
+                    )
+            for missing in sorted(set(expected_plugins) - seen_cursor):
+                errors.append(
+                    f".cursor-plugin/marketplace.json: missing preset plugin '{missing}'"
+                )
+        except Exception as exc:
+            errors.append(f".cursor-plugin/marketplace.json: invalid JSON ({exc})")
+
+    # 2. Validate .agents/plugins/marketplace.json
+    codex_mp = root / ".agents" / "plugins" / "marketplace.json"
+    if not codex_mp.is_file():
+        errors.append("Missing .agents/plugins/marketplace.json")
+    else:
+        try:
+            xmp_data = json.loads(codex_mp.read_text(encoding="utf-8"))
+            seen_codex: set[str] = set()
+            for entry in xmp_data.get("plugins", []):
+                pname = entry.get("name", "")
+                src_obj = entry.get("source")
+                if pname not in expected_plugins:
+                    errors.append(
+                        f".agents/plugins/marketplace.json: unexpected plugin '{pname}'"
+                    )
+                    continue
+                seen_codex.add(pname)
+                expected_src = {"source": "local", "path": f"./plugins/{pname}"}
+                if src_obj != expected_src:
+                    errors.append(
+                        f".agents/plugins/marketplace.json ({pname}): unexpected source {src_obj!r}"
+                    )
+            for missing in sorted(set(expected_plugins) - seen_codex):
+                errors.append(
+                    f".agents/plugins/marketplace.json: missing preset plugin '{missing}'"
+                )
+        except Exception as exc:
+            errors.append(f".agents/plugins/marketplace.json: invalid JSON ({exc})")
+
+    # 3. Validate plugins/ directory structure, manifests, skill parity, and symlink absence
+    plugins_root = root / "plugins"
+    if not plugins_root.is_dir():
+        errors.append("Missing plugins/ directory for Cursor and Codex preset bundles")
+        return (errors, sec_flags)
+
+    actual_plugin_dirs = sorted(p.name for p in plugins_root.iterdir() if p.is_dir())
+    for extra in sorted(set(actual_plugin_dirs) - set(expected_plugins)):
+        errors.append(f"plugins/: unexpected plugin directory '{extra}'")
+
+    for pname, pdata in expected_plugins.items():
+        pdir = plugins_root / pname
+        if not pdir.is_dir():
+            errors.append(f"plugins/{pname}: missing preset plugin directory")
+            continue
+
+        for fpath in pdir.rglob("*"):
+            if fpath.is_symlink():
+                rel = fpath.relative_to(root).as_posix()
+                sec_flags.append(f"{rel}: Unexpected symlink inside plugin bundle")
+
+        for sub in (".cursor-plugin/plugin.json", ".codex-plugin/plugin.json"):
+            mpath = pdir / sub
+            if not mpath.is_file():
+                errors.append(f"plugins/{pname}: missing {sub}")
+                continue
+            try:
+                mjson = json.loads(mpath.read_text(encoding="utf-8"))
+                if mjson.get("name") != pname:
+                    errors.append(
+                        f"plugins/{pname}/{sub}: name '{mjson.get('name')}' != '{pname}'"
+                    )
+                if mjson.get("skills") != "./skills/":
+                    errors.append(
+                        f"plugins/{pname}/{sub}: skills must be './skills/'"
+                    )
+            except Exception as exc:
+                errors.append(f"plugins/{pname}/{sub}: invalid JSON ({exc})")
+
+        pskills_dir = pdir / "skills"
+        if not pskills_dir.is_dir():
+            errors.append(f"plugins/{pname}: missing skills/ directory")
+            continue
+
+        actual_bundled = {p.name for p in pskills_dir.iterdir() if p.is_dir()}
+        expected_bundled = set(pdata.get("skills", []))
+        for missing_sk in sorted(expected_bundled - actual_bundled):
+            errors.append(
+                f"plugins/{pname}/skills: missing preset skill '{missing_sk}'"
+            )
+        for extra_sk in sorted(actual_bundled - expected_bundled):
+            errors.append(
+                f"plugins/{pname}/skills: unexpected extra skill '{extra_sk}'"
+            )
+        for sk in sorted(expected_bundled & actual_bundled):
+            if not (pskills_dir / sk / "SKILL.md").is_file():
+                errors.append(f"plugins/{pname}/skills/{sk}: missing SKILL.md")
+
+    return (errors, sec_flags)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Validate all vendored and local agent skills."
@@ -1025,6 +1285,18 @@ def main(argv: list[str] | None = None) -> int:
     security_flags: list[str] = []
     seen_fm_names: dict[str, str] = {}
 
+    for loc in manifest.get("local_skills", []):
+        dest = loc.get("dest", "")
+        lic = loc.get("license", "")
+        if not SAFE_DEST_RE.match(dest) or ".." in dest:
+            errors.append(f"manifest.json local_skills: unsafe dest name '{dest}'")
+        if lic not in LICENSE_PATTERNS:
+            errors.append(
+                f"manifest.json local_skills ({dest}): unsupported license '{lic}'"
+            )
+        else:
+            expected_license_by_skill[dest] = lic
+
     # Validate reference_guides paths exist
     for rg in manifest.get("reference_guides", []):
         rg_path = ROOT / rg.get("path", "")
@@ -1046,8 +1318,14 @@ def main(argv: list[str] | None = None) -> int:
                 f"manifest.json ({repo}): unsupported license '{lic}' (expected one of {sorted(LICENSE_PATTERNS)})"
             )
         for entry in src["skills"]:
-            manifest_names.add(entry["dest"])
-            expected_license_by_skill[entry["dest"]] = lic
+            dest = entry.get("dest", "")
+            src_rel = entry.get("src", "")
+            if not SAFE_DEST_RE.match(dest) or ".." in dest:
+                errors.append(f"manifest.json ({repo}): unsafe dest name '{dest}'")
+            if src_rel not in ("", ".") and (".." in Path(src_rel).parts or src_rel.startswith("/") or "\\" in src_rel):
+                errors.append(f"manifest.json ({repo}): unsafe src path '{src_rel}'")
+            manifest_names.add(dest)
+            expected_license_by_skill[dest] = lic
 
     # Validate overlap_groups and presets integrity
     overlap_groups: dict[str, list[str]] = manifest.get("overlap_groups", {})
@@ -1147,27 +1425,26 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 descriptions_by_skill[dirname] = fm_desc
 
-        # License presence & text verification for vendored skills
-        if dirname not in local_names:
-            lic_file = next(
-                (
-                    sdir / f
-                    for f in ("LICENSE", "LICENSE.txt", "LICENSE.md")
-                    if (sdir / f).is_file()
-                ),
-                None,
-            )
-            if lic_file is None:
-                errors.append(f"{dirname}: missing upstream LICENSE file")
-            else:
-                exp_lic = expected_license_by_skill.get(dirname, "")
-                if exp_lic:
-                    lic_txt = lic_file.read_text(encoding="utf-8", errors="replace")
-                    if not verify_license_text(lic_txt, exp_lic):
-                        errors.append(
-                            f"{dirname}: LICENSE file text does not match declared '{exp_lic}' license in manifest.json"
-                        )
-            errors.extend(check_nested_licenses(sdir, dirname, fm_parsed))
+        # License presence & text verification for all skills (vendored and local)
+        lic_file = next(
+            (
+                sdir / f
+                for f in ("LICENSE", "LICENSE.txt", "LICENSE.md")
+                if (sdir / f).is_file()
+            ),
+            None,
+        )
+        if lic_file is None:
+            errors.append(f"{dirname}: missing LICENSE file")
+        else:
+            exp_lic = expected_license_by_skill.get(dirname, "")
+            if exp_lic:
+                lic_txt = lic_file.read_text(encoding="utf-8", errors="replace")
+                if not verify_license_text(lic_txt, exp_lic):
+                    errors.append(
+                        f"{dirname}: LICENSE file text does not match declared '{exp_lic}' license in manifest.json"
+                    )
+        errors.extend(check_nested_licenses(sdir, dirname, fm_parsed))
 
         # Relative link check (internal -> warnings, cross-folder ../ -> advisories)
         link_warns, link_advs = check_relative_links(sdir, skill_md, text)
@@ -1176,10 +1453,13 @@ def main(argv: list[str] | None = None) -> int:
         for a in link_advs:
             advisories.append(f"{dirname}: {a}")
 
-        # SKILL.md security checks
+        # SKILL.md security and structural attack checks
         md_flags, md_adv = check_skill_md_security(dirname, text)
         security_flags.extend(md_flags)
         advisories.extend(md_adv)
+        security_flags.extend(
+            check_structural_skill_attacks(sdir, dirname, fm_parsed, text)
+        )
 
         # Walk all files in skill dir for symlinks, large binaries, supporting markdown/text data, and executable scripts
         dir_has_scripts = False
@@ -1268,6 +1548,11 @@ def main(argv: list[str] | None = None) -> int:
                 )
         except Exception as exc:
             errors.append(f"marketplace.json: failed to parse JSON ({exc})")
+
+    # Validate Cursor/Codex marketplaces and preset plugin bundles
+    preset_errs, preset_sec = validate_preset_marketplaces(manifest, root=ROOT)
+    errors.extend(preset_errs)
+    security_flags.extend(preset_sec)
 
     print(f"  Errors:         {len(errors)}")
     print(f"  Security flags: {len(security_flags)}")

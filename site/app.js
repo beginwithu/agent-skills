@@ -80,6 +80,8 @@
         return "Installs single skills directly without cloning this repository.";
       case "claude-plugin":
         return "Run this once in Claude Code, then copy any preset command below.";
+      case "cursor-plugin":
+        return "Add this GitHub repo as a plugin marketplace in Cursor to install any of the 5 presets.";
       case "codex-plugin":
         return "Adds the 5 lean presets via .agents/plugins/marketplace.json in Codex.";
       case "claude":
@@ -105,6 +107,9 @@
     if (agent === "claude-plugin") {
       return `/plugin marketplace add ${repo}`;
     }
+    if (agent === "cursor-plugin") {
+      return `https://github.com/${repo}`;
+    }
     if (agent === "codex-plugin") {
       return `codex plugin marketplace add ${repo}`;
     }
@@ -123,8 +128,11 @@
     if (state.agent === "claude-plugin") {
       return `/plugin install ${preset.plugin_name}@beginwithu-agent-skills`;
     }
+    if (state.agent === "cursor-plugin") {
+      return `https://github.com/${repo}  # select ${preset.plugin_name}`;
+    }
     if (state.agent === "codex-plugin") {
-      return `codex plugin marketplace add ${repo}`;
+      return `codex plugin marketplace add ${repo}  # select ${preset.plugin_name}`;
     }
     if (state.agent === "npx") {
       const flags = preset.skills.map((s) => `--skill ${s}`).join(" ");
@@ -138,6 +146,7 @@
     if (
       state.agent === "npx" ||
       state.agent === "claude-plugin" ||
+      state.agent === "cursor-plugin" ||
       state.agent === "codex-plugin"
     ) {
       return `npx skills add ${repo} --skill ${skill.name}`;
@@ -410,7 +419,7 @@
       if (state.type === "prompt" && skill.scripts > 0) return false;
       if (state.type === "scripts" && skill.scripts === 0) return false;
       if (tokens.length > 0) {
-        const hay = `${skill.name} ${skill.description} ${skill.repo} ${skill.category}`.toLowerCase();
+        const hay = skill._search;
         for (const tok of tokens) {
           if (!hay.includes(tok)) return false;
         }
@@ -541,6 +550,9 @@
         throw new Error(`HTTP ${res.status}`);
       }
       state.data = await res.json();
+      for (const skill of state.data.skills) {
+        skill._search = `${skill.name} ${skill.description} ${skill.repo} ${skill.category}`.toLowerCase();
+      }
     } catch (err) {
       els.catalogError.textContent =
         "Could not load catalog.json. Run `python3 scripts/build-site-data.py` before previewing locally.";
