@@ -19,6 +19,7 @@ LIST_SKILLS=false
 LIST_PRESETS=false
 LIST_CATEGORIES=false
 SHOW_STATUS=false
+UPDATE_COPIES=false
 PROMPT_ONLY=false
 SEARCH_QUERY=""
 INFO_SKILL=""
@@ -50,8 +51,9 @@ Selection (choose one or more for install):
   --all                   Install all skills that contain SKILL.md (requires --force; not recommended)
 
 Management:
-  --status                List installed skills in target dir, origin, overlaps, and total count
+  --status                List installed skills in target dir, origin, drift/edits, overlaps, and total count
   --list-installed        Alias for --status
+  --update                Refresh tracked --copy skills from this repo (keeps locally edited skills and shows diffs)
   --uninstall <name>      Remove an installed skill from target dir (repeatable; requires --force for non-symlinks)
 
 Discovery & Inspection:
@@ -64,8 +66,8 @@ Discovery & Inspection:
   --info <name>           Inspect a skill's source, size, freshness, scripts, overlaps, and SKILL.md preview
 
 Options:
-  --copy                  Copy skill folders instead of symlinking (default: symlink)
-  --force                 Allow >10 total active skills, overwriting custom folders, or removing non-symlinks
+  --copy                  Copy skill folders instead of symlinking and record provenance/digests in .agent-skills-lock.json
+  --force                 Allow >10 total active skills, overwriting custom/edited folders, or removing non-symlinks
   --dry-run               Show what would change without modifying disk
   -h, --help              Show this help message
 EOF
@@ -127,6 +129,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --status|--list-installed)
       SHOW_STATUS=true
+      shift
+      ;;
+    --update)
+      UPDATE_COPIES=true
       shift
       ;;
     --category)
@@ -198,6 +204,7 @@ $LIST_SKILLS && ACTION_MODES+=("--list-skills")
 [[ -n "$SEARCH_QUERY" ]] && ACTION_MODES+=("--search")
 [[ -n "$INFO_SKILL" ]] && ACTION_MODES+=("--info")
 $SHOW_STATUS && ACTION_MODES+=("--status")
+$UPDATE_COPIES && ACTION_MODES+=("--update")
 [[ ${#UNINSTALL_SKILLS[@]} -gt 0 ]] && ACTION_MODES+=("--uninstall")
 if $INSTALL_ALL || [[ ${#SKILLS[@]} -gt 0 ]] || [[ ${#PRESETS[@]} -gt 0 ]]; then
   ACTION_MODES+=("install (--skill/--preset/--all)")
@@ -207,7 +214,7 @@ if [[ ${#ACTION_MODES[@]} -gt 1 ]]; then
   exit 1
 fi
 if [[ ${#CATEGORIES[@]} -gt 0 ]]; then
-  if $LIST_PRESETS || $LIST_CATEGORIES || [[ -n "$INFO_SKILL" ]] || $SHOW_STATUS || [[ ${#UNINSTALL_SKILLS[@]} -gt 0 ]]; then
+  if $LIST_PRESETS || $LIST_CATEGORIES || [[ -n "$INFO_SKILL" ]] || $SHOW_STATUS || $UPDATE_COPIES || [[ ${#UNINSTALL_SKILLS[@]} -gt 0 ]]; then
     echo "Error: conflicting actions specified: --category cannot be combined with ${ACTION_MODES[*]}. Use --category only for install, --search, or --list-skills." >&2
     exit 1
   fi
@@ -630,9 +637,10 @@ if [[ -z "$TARGET_DIR" ]]; then
 fi
 
 if $SHOW_STATUS; then
-  python3 - "$MANIFEST" "$SKILLS_ROOT" "$TARGET_DIR" "$MAX_SAFE_SKILLS" <<'PY'
+  PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 - "$MANIFEST" "$SKILLS_ROOT" "$TARGET_DIR" "$MAX_SAFE_SKILLS" <<'PY'
 import datetime as dt, json, re, sys
 from pathlib import Path
+import copy_lock
 
 manifest = json.load(open(sys.argv[1]))
 skills_root = Path(sys.argv[2]).resolve()
@@ -701,11 +709,18 @@ if not target_dir.is_dir():
     print(f"Target directory does not exist yet: {target_dir} (0 skills installed).")
     sys.exit(0)
 
+lock_data = copy_lock.load_lockfile(target_dir)
+lock_skills = lock_data.get("skills", {})
+prov_map = copy_lock.build_manifest_provenance(manifest)
+
 installed = []
 broken_links = []
+outdated_copies = []
+edited_copies = []
 for p in sorted(target_dir.iterdir(), key=lambda x: x.name):
     if not (p.is_dir() or p.is_symlink()):
         continue
+    detail = ""
     if p.is_symlink():
         is_dangling = not p.exists()
         try:
@@ -716,18 +731,45 @@ for p in sorted(target_dir.iterdir(), key=lambda x: x.name):
             origin = "broken-ext" if is_dangling else "external"
         if is_dangling:
             broken_links.append(p.name)
+    elif p.name in lock_skills:
+        entry = lock_skills[p.name]
+        info = copy_lock.inspect_copied_skill(p.name, p, skills_root / p.name, entry)
+        origin = info["status"]
+        inst_sha = (entry.get("commit") or "")[:10]
+        repo_sha = (prov_map.get(p.name, {}).get("commit") or "")[:10]
+        if origin in ("copy:outdated", "copy:conflict"):
+            sha_note = f"{inst_sha} -> {repo_sha}" if (inst_sha and repo_sha and inst_sha != repo_sha) else "files differ"
+            outdated_copies.append(f"{p.name} ({sha_note})")
+            detail = f" ({sha_note})"
+        if origin in ("copy:edited", "copy:conflict"):
+            changed_str = copy_lock.format_change_list(info["local_changes"], limit=4)
+            edited_copies.append(f"{p.name}: {changed_str}")
+            detail = f" (edited: {changed_str})"
     else:
         origin = "local/copy"
     tier = catalog_tier.get(p.name, "custom")
-    installed.append((p.name, origin, tier))
+    installed.append((p.name, origin, tier, detail))
 
 print(f"Installed skills in {target_dir}: {len(installed)} (safe threshold: <= {max_safe})")
-for name, origin, tier in installed:
-    print(f"  {name:38s} [{origin:10s}] [{tier}]")
+for name, origin, tier, detail in installed:
+    origin_tag = f"[{origin}]"
+    print(f"  {name:38s} {origin_tag:15s} [{tier}]{detail}")
 
 if broken_links:
     print(
         f"[warn] Dangling/broken symlink(s): {', '.join(broken_links)}. Clean up with --uninstall <name>.",
+        file=sys.stderr,
+    )
+
+if outdated_copies:
+    print(
+        f"[note] Outdated copied skill(s): {', '.join(outdated_copies[:8])}. Run '--update' to refresh clean copies.",
+        file=sys.stderr,
+    )
+
+if edited_copies:
+    print(
+        f"[warn] Locally edited copied skill(s): {'; '.join(edited_copies[:6])}. Run '--update' to preview proposed diffs without overwriting.",
         file=sys.stderr,
     )
 
@@ -751,7 +793,7 @@ for gname, members in manifest.get("overlap_groups", {}).items():
                 manual_pairs.add(tuple(sorted((a, b))))
 
 tok_by_skill = {}
-for name, origin, _ in installed:
+for name, origin, _, _ in installed:
     if origin.startswith("broken"):
         continue
     toks = read_desc_tokens(target_dir / name / "SKILL.md")
@@ -781,7 +823,7 @@ for i, a in enumerate(names_sorted):
 
 today = dt.datetime.now(dt.timezone.utc).date()
 stale = []
-for name, origin, _ in installed:
+for name, origin, _, _ in installed:
     if origin.startswith("broken") or name not in catalog_meta:
         continue
     tier, ref_date_s, _ = catalog_meta[name]
@@ -801,14 +843,117 @@ PY
   exit 0
 fi
 
+if $UPDATE_COPIES; then
+  PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 - "$MANIFEST" "$SKILLS_ROOT" "$TARGET_DIR" "$FORCE" "$DRY_RUN" <<'PY'
+import json, shutil, sys
+from pathlib import Path
+import copy_lock
+
+manifest = json.load(open(sys.argv[1]))
+skills_root = Path(sys.argv[2]).resolve()
+target_dir = Path(sys.argv[3])
+force = sys.argv[4] == "true"
+dry_run = sys.argv[5] == "true"
+
+if not target_dir.is_dir():
+    print(f"Target directory does not exist yet: {target_dir} (no copied skills to update).")
+    sys.exit(0)
+
+lock_data = copy_lock.load_lockfile(target_dir)
+lock_skills = lock_data.get("skills", {})
+if not lock_skills:
+    print(f"No tracked --copy skills found in {target_dir}. Symlinked skills update directly via 'git pull'.")
+    sys.exit(0)
+
+prov_map = copy_lock.build_manifest_provenance(manifest)
+updated = 0
+up_to_date = 0
+kept = 0
+pruned = []
+
+for name in sorted(list(lock_skills.keys())):
+    entry = lock_skills[name]
+    local_dir = target_dir / name
+    repo_dir = skills_root / name
+
+    if not local_dir.exists() and not local_dir.is_symlink():
+        print(f"[skip] {name} (directory missing from {target_dir})")
+        pruned.append(name)
+        continue
+    if local_dir.is_symlink():
+        print(f"[skip] {name} (now a symlink; updates via 'git pull')")
+        pruned.append(name)
+        continue
+
+    info = copy_lock.inspect_copied_skill(name, local_dir, repo_dir, entry)
+    status = info["status"]
+
+    if status == "copy:removed-upstream":
+        print(f"[warn] {name}: no longer in this repo's catalog; keeping local copy.", file=sys.stderr)
+        kept += 1
+        continue
+
+    if status == "copy:ok":
+        print(f"[ok] {name} (up to date)")
+        up_to_date += 1
+        continue
+
+    if info["is_edited"] and not force:
+        changed = copy_lock.format_change_list(info["local_changes"])
+        if info["is_outdated"]:
+            print(
+                f"[kept] {name}: local edits ({changed}) and upstream update available. Keeping local copy.",
+                file=sys.stderr,
+            )
+        else:
+            print(
+                f"[kept] {name}: local edits ({changed}). Keeping local copy.",
+                file=sys.stderr,
+            )
+        diff_lines = copy_lock.build_proposed_diff(
+            name, local_dir, repo_dir, info["disk_files"], info["repo_files"]
+        )
+        if diff_lines:
+            print(f"--- proposed update for {name} (local -> repo) ---", file=sys.stderr)
+            for dl in diff_lines:
+                print(dl, file=sys.stderr)
+        print(f"Re-run with '--update --force' to replace {name} with the repo version.", file=sys.stderr)
+        kept += 1
+        continue
+
+    old_sha = (entry.get("commit") or "")[:10]
+    new_sha = (prov_map.get(name, {}).get("commit") or "")[:10]
+    sha_note = f" ({old_sha} -> {new_sha})" if (old_sha and new_sha and old_sha != new_sha) else ""
+
+    if dry_run:
+        print(f"[dry-run] update {name}{sha_note}")
+    else:
+        shutil.rmtree(local_dir)
+        shutil.copytree(repo_dir, local_dir)
+        lock_skills[name] = copy_lock.make_lock_entry(local_dir, prov_map.get(name, {}))
+        print(f"[updated] {name}{sha_note}")
+    updated += 1
+
+if not dry_run:
+    for name in pruned:
+        lock_skills.pop(name, None)
+    copy_lock.save_lockfile(target_dir, lock_data)
+
+prefix = "Dry-run complete" if dry_run else "Update complete"
+print(f"{prefix}: {updated} updated, {up_to_date} up to date, {kept} kept.")
+PY
+  exit 0
+fi
+
 if [[ ${#UNINSTALL_SKILLS[@]} -gt 0 ]]; then
   UNINSTALL_ARGS=("$SKILLS_ROOT" "$TARGET_DIR" "$FORCE" "$DRY_RUN")
   for u in "${UNINSTALL_SKILLS[@]}"; do
     UNINSTALL_ARGS+=("$u")
   done
-  python3 - "${UNINSTALL_ARGS[@]}" <<'PY'
+  PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 - "${UNINSTALL_ARGS[@]}" <<'PY'
 import shutil, sys
 from pathlib import Path
+import copy_lock
 
 skills_root = Path(sys.argv[1]).resolve()
 target_dir = Path(sys.argv[2])
@@ -843,6 +988,7 @@ for name in targets:
     to_remove.append((name, dst))
 
 removed = 0
+removed_names = []
 for name, dst in to_remove:
     if dry_run:
         print(f"[dry-run] remove {dst}")
@@ -851,7 +997,18 @@ for name, dst in to_remove:
             dst.unlink()
         elif dst.is_dir():
             shutil.rmtree(dst)
+        removed_names.append(name)
     removed += 1
+
+if not dry_run and removed_names:
+    lock_data = copy_lock.load_lockfile(target_dir)
+    changed_lock = False
+    for name in removed_names:
+        if name in lock_data.get("skills", {}):
+            lock_data["skills"].pop(name, None)
+            changed_lock = True
+    if changed_lock:
+        copy_lock.save_lockfile(target_dir, lock_data)
 
 if dry_run:
     print(f"Dry-run complete: {removed} skill(s) would be removed from {target_dir}.")
@@ -862,7 +1019,7 @@ PY
 fi
 
 if ! $INSTALL_ALL && [[ ${#CATEGORIES[@]} -eq 0 ]] && [[ ${#SKILLS[@]} -eq 0 ]] && [[ ${#PRESETS[@]} -eq 0 ]]; then
-  echo "Error: please specify --skill <name>, --preset <id>, --category <id>, --all, --status, or --uninstall <name>." >&2
+  echo "Error: please specify --skill <name>, --preset <id>, --category <id>, --all, --status, --update, or --uninstall <name>." >&2
   exit 1
 fi
 
@@ -947,9 +1104,10 @@ PY
 )
 
 # Pre-flight safety checks: cumulative threshold, non-managed overwrite protection, overlaps, and scripts
-python3 - "$MANIFEST" "$SKILLS_ROOT" "$TARGET_DIR" "$SELECTED_SKILLS" "$MAX_SAFE_SKILLS" "$FORCE" <<'PY'
+PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 - "$MANIFEST" "$SKILLS_ROOT" "$TARGET_DIR" "$SELECTED_SKILLS" "$MAX_SAFE_SKILLS" "$FORCE" "$MODE" <<'PY'
 import json, os, re, sys
 from pathlib import Path
+import copy_lock
 
 manifest = json.load(open(sys.argv[1]))
 skills_root = Path(sys.argv[2]).resolve()
@@ -957,6 +1115,7 @@ target_dir = Path(sys.argv[3])
 selected = [x for x in sys.argv[4].splitlines() if x.strip()]
 max_safe = int(sys.argv[5])
 force = sys.argv[6] == "true"
+mode = sys.argv[7]
 
 selected_set = set(selected)
 existing = set()
@@ -978,7 +1137,10 @@ if len(combined) > max_safe and not force:
     sys.exit(2)
 
 # Check for non-managed existing destinations that would be overwritten
+lock_data = copy_lock.load_lockfile(target_dir)
+lock_skills = lock_data.get("skills", {})
 conflicts = []
+edited_conflicts = []
 for sk in selected:
     dst = target_dir / sk
     if not dst.exists() and not dst.is_symlink():
@@ -989,16 +1151,34 @@ for sk in selected:
             continue
         except Exception:
             conflicts.append((str(dst), "external symlink"))
+    elif mode == "copy" and sk in lock_skills and dst.is_dir():
+        info = copy_lock.inspect_copied_skill(sk, dst, skills_root / sk, lock_skills[sk])
+        if info["is_edited"]:
+            edited_conflicts.append((sk, dst, info))
     else:
         conflicts.append((str(dst), "existing directory/file"))
 
-if conflicts and not force:
-    print("Error: refusing to overwrite non-managed destination(s) without --force:", file=sys.stderr)
-    for path_s, kind in conflicts[:10]:
-        print(f"  - {path_s} ({kind})", file=sys.stderr)
-    if len(conflicts) > 10:
-        print(f"  ... (+{len(conflicts) - 10} more)", file=sys.stderr)
-    print("Back up or rename your custom skill(s), or re-run with --force to replace them.", file=sys.stderr)
+if (conflicts or edited_conflicts) and not force:
+    if conflicts:
+        print("Error: refusing to overwrite non-managed destination(s) without --force:", file=sys.stderr)
+        for path_s, kind in conflicts[:10]:
+            print(f"  - {path_s} ({kind})", file=sys.stderr)
+        if len(conflicts) > 10:
+            print(f"  ... (+{len(conflicts) - 10} more)", file=sys.stderr)
+        print("Back up or rename your custom skill(s), or re-run with --force to replace them.", file=sys.stderr)
+    if edited_conflicts:
+        print("Error: refusing to overwrite locally edited copied skill(s) without --force:", file=sys.stderr)
+        for sk, dst, info in edited_conflicts:
+            changed = copy_lock.format_change_list(info["local_changes"])
+            print(f"  - {dst} (local edits: {changed})", file=sys.stderr)
+            diff_lines = copy_lock.build_proposed_diff(
+                sk, dst, skills_root / sk, info["disk_files"], info["repo_files"]
+            )
+            if diff_lines:
+                print(f"--- proposed update for {sk} (local -> repo) ---", file=sys.stderr)
+                for dl in diff_lines:
+                    print(dl, file=sys.stderr)
+        print("Keeping local copy intact. Re-run with --force to replace locally edited skill(s).", file=sys.stderr)
     sys.exit(2)
 
 manual_pairs = set()
@@ -1133,6 +1313,7 @@ if ! $DRY_RUN; then
   mkdir -p "$TARGET_DIR"
 fi
 
+INSTALLED_NAMES=()
 COUNT=0
 while IFS= read -r skill; do
   [[ -z "$skill" ]] && continue
@@ -1162,9 +1343,43 @@ while IFS= read -r skill; do
     else
       cp -R "$src_path" "$dst_path"
     fi
+    INSTALLED_NAMES+=("$skill")
   fi
   COUNT=$((COUNT + 1))
 done <<< "$SELECTED_SKILLS"
+
+if ! $DRY_RUN && [[ ${#INSTALLED_NAMES[@]} -gt 0 ]]; then
+  PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 - "$MANIFEST" "$TARGET_DIR" "$MODE" "${INSTALLED_NAMES[@]}" <<'PY'
+import json, sys
+from pathlib import Path
+import copy_lock
+
+manifest = json.load(open(sys.argv[1]))
+target_dir = Path(sys.argv[2])
+mode = sys.argv[3]
+names = sys.argv[4:]
+
+lock_data = copy_lock.load_lockfile(target_dir)
+lock_skills = lock_data.setdefault("skills", {})
+changed = False
+
+if mode == "copy":
+    prov_map = copy_lock.build_manifest_provenance(manifest)
+    for name in names:
+        dst = target_dir / name
+        if dst.is_dir() and not dst.is_symlink():
+            lock_skills[name] = copy_lock.make_lock_entry(dst, prov_map.get(name, {}))
+            changed = True
+else:
+    for name in names:
+        if name in lock_skills:
+            lock_skills.pop(name, None)
+            changed = True
+
+if changed:
+    copy_lock.save_lockfile(target_dir, lock_data)
+PY
+fi
 
 if $DRY_RUN; then
   echo "Dry-run complete: $COUNT skills would be installed into $TARGET_DIR ($MODE)."

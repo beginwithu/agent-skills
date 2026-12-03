@@ -575,6 +575,9 @@ class TestInstallShCLI(unittest.TestCase):
         for bad_args in (
             ("--dir", "/tmp", "--status", "--preset", "core-swe"),
             ("--dir", "/tmp", "--uninstall", "humanizer", "--skill", "web-perf"),
+            ("--dir", "/tmp", "--update", "--status"),
+            ("--dir", "/tmp", "--update", "--skill", "humanizer"),
+            ("--dir", "/tmp", "--update", "--category", "senior-swe"),
             ("--search", "postgres", "--info", "humanizer"),
             ("--dir", "/tmp", "--status", "--category", "senior-swe"),
             ("--dir", "/tmp", "--uninstall", "humanizer", "--category", "senior-swe"),
@@ -588,6 +591,94 @@ class TestInstallShCLI(unittest.TestCase):
         res = self.run_install("--info", "commit-craft")
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn("assets/hooks/pre-commit", res.stdout)
+
+    def test_copy_mode_lockfile_edit_detection_and_safe_update(self) -> None:
+        import json
+
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            # Install a skill that includes supporting files (commit-craft has assets/hooks & scripts)
+            res = self.run_install("--dir", td, "--copy", "--skill", "commit-craft")
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+            lock_path = tdir / ".agent-skills-lock.json"
+            self.assertTrue(lock_path.is_file())
+            lock = json.loads(lock_path.read_text(encoding="utf-8"))
+            entry = lock["skills"]["commit-craft"]
+            self.assertIn("SKILL.md", entry["files"])
+            self.assertTrue(
+                any(k != "SKILL.md" for k in entry["files"]),
+                "Lockfile must record supporting files beyond SKILL.md",
+            )
+            self.assertTrue(entry["tree_sha256"])
+
+            # --status reports clean copy:ok
+            res = self.run_install("--dir", td, "--status")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("[copy:ok]", res.stdout)
+
+            # Edit ONLY a supporting file while leaving SKILL.md untouched
+            support_rel = next(k for k in sorted(entry["files"]) if k != "SKILL.md" and k.endswith(".py"))
+            support_file = tdir / "commit-craft" / support_rel
+            orig_support = support_file.read_text(encoding="utf-8")
+            support_file.write_text(orig_support + "\n# local edit\n", encoding="utf-8")
+
+            # --status must detect local edit even though SKILL.md matches
+            res = self.run_install("--dir", td, "--status")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("[copy:edited]", res.stdout)
+            self.assertIn(support_rel, res.stdout)
+
+            # Re-running --copy without --force must refuse, keep local edit, and print proposed diff
+            res = self.run_install("--dir", td, "--copy", "--skill", "commit-craft")
+            self.assertEqual(res.returncode, 2)
+            self.assertIn("locally edited", res.stderr.lower())
+            self.assertIn("proposed update for commit-craft", res.stderr)
+            self.assertIn("-# local edit", res.stderr)
+            self.assertIn("# local edit", support_file.read_text(encoding="utf-8"))
+
+            # --update without --force keeps local edit and prints proposed diff
+            res = self.run_install("--dir", td, "--update")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("[kept] commit-craft", res.stderr)
+            self.assertIn("-# local edit", res.stderr)
+            self.assertIn("# local edit", support_file.read_text(encoding="utf-8"))
+
+            # Simulate an upstream update on an unmodified copy by reverting the edit and changing lock digest
+            support_file.write_text(orig_support, encoding="utf-8")
+            lock["skills"]["commit-craft"]["commit"] = "0000000000oldsha"
+            lock["skills"]["commit-craft"]["files"]["SKILL.md"] = "0" * 64
+            lock_path.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+            # Also change disk SKILL.md to match the simulated older installed state so local looks unmodified
+            skill_md = tdir / "commit-craft" / "SKILL.md"
+            old_content = "---\nname: commit-craft\n---\nOld version\n"
+            skill_md.write_text(old_content, encoding="utf-8")
+            import hashlib
+            old_hash = hashlib.sha256(old_content.encode("utf-8")).hexdigest()
+            lock["skills"]["commit-craft"]["files"]["SKILL.md"] = old_hash
+            lock_path.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+
+            # --status must flag copy:outdated
+            res = self.run_install("--dir", td, "--status")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("[copy:outdated]", res.stdout)
+
+            # --update refreshes clean outdated copy without --force
+            res = self.run_install("--dir", td, "--update")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("[updated] commit-craft", res.stdout)
+            self.assertNotEqual(skill_md.read_text(encoding="utf-8"), old_content)
+
+            # --status is back to copy:ok
+            res = self.run_install("--dir", td, "--status")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("[copy:ok]", res.stdout)
+
+            # --uninstall --force removes the directory AND cleans up the lockfile
+            res = self.run_install("--dir", td, "--uninstall", "commit-craft", "--force")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertFalse((tdir / "commit-craft").exists())
+            self.assertFalse(lock_path.exists())
 
 
 class TestBuildSiteData(unittest.TestCase):
