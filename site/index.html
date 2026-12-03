@@ -2,8 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <title>Agent Skills Collection | Security-scanned SKILL.md catalog</title>
     <meta
       name="description"
@@ -33,7 +35,7 @@
   <body>
     <a class="skip-link" href="#catalog">Skip to skill catalog</a>
 
-    <header class="topbar">
+    <header class="topbar" id="topbar">
       <div class="container topbar-inner">
         <a class="brand" href="./">
           <img
@@ -45,18 +47,27 @@
           />
           <span class="brand-name">Agent Skills</span>
         </a>
-        <nav class="topnav" aria-label="Primary">
-          <a href="#presets">Presets</a>
-          <a href="#catalog">Catalog</a>
-          <a href="#vendors">Vendor repos</a>
+        <div class="topbar-actions">
+          <nav class="topnav" id="primary-nav" aria-label="Primary">
+            <a href="#presets">Presets</a>
+            <a href="#catalog">Catalog</a>
+            <a href="#vendors">Vendor repos</a>
+            <a
+              href="https://github.com/beginwithu/agent-skills/blob/main/SECURITY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Security</a
+            >
+            <a
+              class="btn btn-sm btn-outline nav-github"
+              href="https://github.com/beginwithu/agent-skills"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </nav>
           <a
-            href="https://github.com/beginwithu/agent-skills/blob/main/SECURITY.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Security</a
-          >
-          <a
-            class="btn btn-sm btn-outline"
+            class="btn btn-sm btn-outline mobile-github"
             href="https://github.com/beginwithu/agent-skills"
             target="_blank"
             rel="noopener noreferrer"
@@ -127,7 +138,39 @@
               />
             </svg>
           </button>
-        </nav>
+          <button
+            id="menu-toggle"
+            class="icon-btn menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <svg
+              class="menu-icon-open"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <svg
+              class="menu-icon-close"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -212,7 +255,7 @@
             <div>
               <h2>Browse all skills</h2>
               <p>
-                Filter by trust tier, category, or script footprint. Press <kbd>/</kbd> anywhere to search.
+                Filter by trust tier, category, or script footprint.<span class="kbd-hint"> Press <kbd>/</kbd> anywhere to search.</span>
               </p>
             </div>
             <div class="result-meta" id="result-meta" aria-live="polite">
@@ -220,16 +263,29 @@
             </div>
           </div>
 
-          <div class="controls" role="region" aria-label="Catalog filters">
+          <div class="controls" id="catalog-controls" role="region" aria-label="Catalog filters">
             <div class="search-wrap">
               <input
                 id="search-input"
                 type="search"
+                inputmode="search"
+                enterkeyhint="search"
                 aria-label="Search skills"
                 placeholder="Search skills, descriptions, or repos (e.g. postgres, docker, debug)..."
                 autocomplete="off"
                 spellcheck="false"
               />
+              <button
+                type="button"
+                id="search-clear"
+                class="search-clear hidden"
+                aria-label="Clear search"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </button>
             </div>
 
             <div class="filter-row">
@@ -241,7 +297,26 @@
                 <button type="button" class="pill" data-tier="local">Local</button>
               </div>
 
-              <div class="select-group">
+              <div class="mobile-filter-bar">
+                <button
+                  type="button"
+                  id="filters-toggle"
+                  class="btn btn-sm btn-outline"
+                  aria-expanded="false"
+                  aria-controls="select-group"
+                >
+                  Filters &amp; sort
+                </button>
+                <button
+                  type="button"
+                  id="mobile-reset-filters"
+                  class="btn btn-sm btn-ghost hidden"
+                >
+                  Reset
+                </button>
+              </div>
+
+              <div class="select-group" id="select-group">
                 <select id="category-select" aria-label="Filter by category">
                   <option value="all">All categories</option>
                 </select>

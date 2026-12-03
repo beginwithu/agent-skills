@@ -43,6 +43,13 @@
     footerUpdated: document.getElementById("footer-updated"),
     toast: document.getElementById("toast"),
     themeToggle: document.getElementById("theme-toggle"),
+    topbar: document.getElementById("topbar"),
+    primaryNav: document.getElementById("primary-nav"),
+    menuToggle: document.getElementById("menu-toggle"),
+    catalogControls: document.getElementById("catalog-controls"),
+    searchClear: document.getElementById("search-clear"),
+    filtersToggle: document.getElementById("filters-toggle"),
+    mobileResetFilters: document.getElementById("mobile-reset-filters"),
   };
 
   let toastTimer = null;
@@ -213,12 +220,34 @@
   }
 
   function syncFilterControls() {
-    els.searchInput.value = state.query;
+    if (els.searchInput.value !== state.query) {
+      els.searchInput.value = state.query;
+    }
     els.categorySelect.value = state.category;
     els.typeSelect.value = state.type;
     els.sortSelect.value = state.sort;
     for (const btn of els.tierPills.querySelectorAll(".pill")) {
       btn.classList.toggle("active", btn.dataset.tier === state.tier);
+    }
+    if (els.searchClear) {
+      els.searchClear.classList.toggle("hidden", state.query.length === 0);
+    }
+    const extraFilterCount =
+      (state.category !== "all" ? 1 : 0) +
+      (state.type !== "all" ? 1 : 0) +
+      (state.sort !== "tier" ? 1 : 0);
+    if (els.filtersToggle) {
+      els.filtersToggle.textContent =
+        extraFilterCount > 0
+          ? `Filters & sort (${extraFilterCount})`
+          : "Filters & sort";
+    }
+    const hasAnyFilter =
+      state.query.trim().length > 0 ||
+      state.tier !== "all" ||
+      extraFilterCount > 0;
+    if (els.mobileResetFilters) {
+      els.mobileResetFilters.classList.toggle("hidden", !hasAnyFilter);
     }
   }
 
@@ -313,6 +342,7 @@
       const tr = el("tr");
 
       const tdRepo = el("td");
+      tdRepo.dataset.label = "Repository";
       const link = el("a", "", v.repo);
       link.href = `https://github.com/${v.repo}`;
       link.target = "_blank";
@@ -320,11 +350,20 @@
       tdRepo.appendChild(link);
       tr.appendChild(tdRepo);
 
-      tr.appendChild(el("td", "", v.count));
-      tr.appendChild(el("td", "", v.last_synced || "-"));
-      tr.appendChild(el("td", "", v.license));
+      const tdCount = el("td", "", v.count);
+      tdCount.dataset.label = "Skills";
+      tr.appendChild(tdCount);
+
+      const tdSynced = el("td", "", v.last_synced || "-");
+      tdSynced.dataset.label = "Last synced";
+      tr.appendChild(tdSynced);
+
+      const tdLic = el("td", "", v.license);
+      tdLic.dataset.label = "License";
+      tr.appendChild(tdLic);
 
       const tdCmd = el("td");
+      tdCmd.dataset.label = "Direct install";
       const copyBtn = el("button", "btn btn-sm btn-outline", v.direct_install);
       copyBtn.type = "button";
       copyBtn.addEventListener("click", () => copyText(v.direct_install, v.repo));
@@ -489,8 +528,19 @@
     els.searchInput.addEventListener("input", () => {
       state.query = els.searchInput.value;
       state.visibleCount = PAGE_SIZE;
+      syncFilterControls();
       applyFilters();
     });
+
+    if (els.searchClear) {
+      els.searchClear.addEventListener("click", () => {
+        state.query = "";
+        state.visibleCount = PAGE_SIZE;
+        syncFilterControls();
+        applyFilters();
+        els.searchInput.focus();
+      });
+    }
 
     els.tierPills.addEventListener("click", (evt) => {
       const btn = evt.target.closest(".pill");
@@ -504,23 +554,81 @@
     els.categorySelect.addEventListener("change", () => {
       state.category = els.categorySelect.value;
       state.visibleCount = PAGE_SIZE;
+      syncFilterControls();
       applyFilters();
     });
 
     els.typeSelect.addEventListener("change", () => {
       state.type = els.typeSelect.value;
       state.visibleCount = PAGE_SIZE;
+      syncFilterControls();
       applyFilters();
     });
 
     els.sortSelect.addEventListener("change", () => {
       state.sort = els.sortSelect.value;
       state.visibleCount = PAGE_SIZE;
+      syncFilterControls();
       applyFilters();
     });
 
     els.resetFilters.addEventListener("click", resetAllFilters);
+    if (els.mobileResetFilters) {
+      els.mobileResetFilters.addEventListener("click", resetAllFilters);
+    }
     els.emptyReset.addEventListener("click", resetAllFilters);
+
+    if (els.filtersToggle && els.catalogControls) {
+      els.filtersToggle.addEventListener("click", () => {
+        const isOpen = els.catalogControls.classList.toggle("filters-open");
+        els.filtersToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    if (els.menuToggle && els.topbar && els.primaryNav) {
+      const closeNav = () => {
+        els.topbar.classList.remove("nav-open");
+        els.menuToggle.setAttribute("aria-expanded", "false");
+        els.menuToggle.setAttribute("aria-label", "Open navigation menu");
+      };
+
+      els.menuToggle.addEventListener("click", () => {
+        const isOpen = els.topbar.classList.toggle("nav-open");
+        els.menuToggle.setAttribute("aria-expanded", String(isOpen));
+        els.menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+      });
+
+      els.primaryNav.addEventListener("click", (evt) => {
+        if (evt.target.closest("a")) {
+          closeNav();
+        }
+      });
+
+      document.addEventListener("click", (evt) => {
+        if (
+          els.topbar.classList.contains("nav-open") &&
+          !els.topbar.contains(evt.target)
+        ) {
+          closeNav();
+        }
+      });
+
+      document.addEventListener("keydown", (evt) => {
+        if (evt.key === "Escape" && els.topbar.classList.contains("nav-open")) {
+          closeNav();
+          els.menuToggle.focus();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 680 && els.topbar.classList.contains("nav-open")) {
+          closeNav();
+        }
+      });
+    }
 
     els.loadMore.addEventListener("click", () => {
       state.visibleCount += PAGE_SIZE;
