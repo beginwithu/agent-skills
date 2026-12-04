@@ -93,9 +93,9 @@ Use the Stitch MCP tools to generate the page:
    - `deviceType`: `DESKTOP` (or as specified)
 4. **Retrieve assets**: Before downloading, check if `.stitch/designs/{page}.html` and `.stitch/designs/{page}.png` already exist:
    - **If files exist**: Ask the user whether to refresh the designs from the Stitch project or reuse the existing local files. Only re-download if the user confirms.
-   - **If files do not exist**: Proceed with download:
-     - `htmlCode.downloadUrl` — Download and save as `.stitch/designs/{page}.html`
-      - `screenshot.downloadUrl` — Append `=w{width}` to the URL before downloading, where `{width}` is the `width` value from the screen metadata (Google CDN serves low-res thumbnails by default). Save as `.stitch/designs/{page}.png`
+   - **If files do not exist**: Proceed with download using `[prefix]:download_file` (do **not** fetch `downloadUrl` directly with `curl`/`web_fetch` or append `=w{width}`):
+     - **HTML**: Call `[prefix]:download_file` with `name` set to `htmlCode.name` and write the returned `html` string to `.stitch/designs/{page}.html`
+     - **Screenshot**: If `screenshot.name` is present, call `[prefix]:download_file` with `name` set to `screenshot.name`, base64-decode the returned `image` field (already full resolution), and save as `.stitch/designs/{page}.png`
 
 ### Step 4: Integrate into Site
 
@@ -134,21 +134,28 @@ Modify `.stitch/SITE.md`:
    - Check `.stitch/SITE.md` Section 5 (Roadmap) for pending items
    - If empty, pick from Section 6 (Creative Freedom)
    - Or invent something new that fits the site vision
-2. **Write the baton** with proper YAML frontmatter:
+2. **Prepare the prompt body.** Give `enhance-prompt` the selected page idea and the design system from Section 6 of `.stitch/DESIGN.md`.
+   Ask for the enhanced prompt as text, with a one-line page description and a numbered page structure.
+   If `enhance-prompt` is unavailable, draft those parts directly.
+3. **Write `.stitch/next-prompt.md`.** Put the selected page slug in the YAML `page` field.
+   Between the description and the page structure, include exactly one design system block copied from Section 6.
+
+For example, suppose the roadmap calls for earned badges and milestone progress, and Section 6 supplies the two colors below.
 
 ```markdown
 ---
 page: achievements
 ---
-A competitive achievements page showing developer badges and milestones.
+A developer achievements dashboard showing earned badges and the next milestone.
 
 **DESIGN SYSTEM (REQUIRED):**
-[Copy the entire design system block from .stitch/DESIGN.md]
+- Background: Charcoal (#0f1419)
+- Accent: Teal (#2dd4bf)
 
 **Page Structure:**
-1. Header with title and navigation
-2. Badge grid showing unlocked/locked states
-3. Progress bars for milestone tracking
+1. Header with the page title and a link back to the dashboard.
+2. Badge grid with a label for each earned or locked badge.
+3. Progress bar with the current count and the target for the next milestone.
 ```
 
 ## File Structure Reference

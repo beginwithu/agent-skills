@@ -120,21 +120,21 @@ Vendored skills in this repository update through scheduled per-tier sync pull r
 | Vendor repository | Skills here | Last synced | Direct install |
 | :--- | :---: | :--- | :--- |
 | [`microsoft/skills`](https://github.com/microsoft/skills) | 116 | `2026-12-01` | `npx skills add microsoft/skills` |
-| [`cloudflare/skills`](https://github.com/cloudflare/skills) | 24 | `2026-12-01` | `npx skills add cloudflare/skills` |
-| [`expo/skills`](https://github.com/expo/skills) | 23 | `2026-12-01` | `npx skills add expo/skills` |
+| [`cloudflare/skills`](https://github.com/cloudflare/skills) | 24 | `2026-12-02` | `npx skills add cloudflare/skills` |
+| [`expo/skills`](https://github.com/expo/skills) | 23 | `2026-12-03` | `npx skills add expo/skills` |
 | [`huggingface/skills`](https://github.com/huggingface/skills) | 20 | `2026-12-01` | `npx skills add huggingface/skills` |
 | [`dbt-labs/dbt-agent-skills`](https://github.com/dbt-labs/dbt-agent-skills) | 16 | `2026-12-01` | `npx skills add dbt-labs/dbt-agent-skills` |
-| [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills) | 16 | `2026-12-01` | `npx skills add google-labs-code/stitch-skills` |
+| [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills) | 16 | `2026-12-03` | `npx skills add google-labs-code/stitch-skills` |
 | [`getsentry/skills`](https://github.com/getsentry/skills) | 15 | `2026-12-01` | `npx skills add getsentry/skills` |
 | [`redis/agent-skills`](https://github.com/redis/agent-skills) | 14 | `2026-12-01` | `npx skills add redis/agent-skills` |
 | [`ClickHouse/agent-skills`](https://github.com/ClickHouse/agent-skills) | 11 | `2026-12-01` | `npx skills add ClickHouse/agent-skills` |
-| [`docker/skills`](https://github.com/docker/skills) | 11 | `2026-12-01` | `npx skills add docker/skills` |
-| [`stripe/ai`](https://github.com/stripe/ai) | 11 | `2026-12-01` | `npx skills add stripe/ai` |
+| [`docker/skills`](https://github.com/docker/skills) | 11 | `2026-12-03` | `npx skills add docker/skills` |
+| [`stripe/ai`](https://github.com/stripe/ai) | 11 | `2026-12-03` | `npx skills add stripe/ai` |
 | [`anthropics/skills`](https://github.com/anthropics/skills) | 10 | `2026-12-01` | `npx skills add anthropics/skills` |
-| [`prisma/skills`](https://github.com/prisma/skills) | 9 | `2026-12-01` | `npx skills add prisma/skills` |
-| [`neondatabase/agent-skills`](https://github.com/neondatabase/agent-skills) | 7 | `2026-12-01` | `npx skills add neondatabase/agent-skills` |
-| [`browser-use/browser-use`](https://github.com/browser-use/browser-use) | 6 | `2026-12-01` | `npx skills add browser-use/browser-use` |
-| [`google-gemini/gemini-skills`](https://github.com/google-gemini/gemini-skills) | 4 | `2026-12-01` | `npx skills add google-gemini/gemini-skills` |
+| [`prisma/skills`](https://github.com/prisma/skills) | 9 | `2026-12-03` | `npx skills add prisma/skills` |
+| [`neondatabase/agent-skills`](https://github.com/neondatabase/agent-skills) | 7 | `2026-12-02` | `npx skills add neondatabase/agent-skills` |
+| [`browser-use/browser-use`](https://github.com/browser-use/browser-use) | 6 | `2026-12-02` | `npx skills add browser-use/browser-use` |
+| [`google-gemini/gemini-skills`](https://github.com/google-gemini/gemini-skills) | 4 | `2026-12-03` | `npx skills add google-gemini/gemini-skills` |
 | [`planetscale/database-skills`](https://github.com/planetscale/database-skills) | 4 | `2026-12-01` | `npx skills add planetscale/database-skills` |
 | [`supabase/agent-skills`](https://github.com/supabase/agent-skills) | 2 | `2026-12-01` | `npx skills add supabase/agent-skills` |
 | [`sveltejs/ai-tools`](https://github.com/sveltejs/ai-tools) | 2 | `2026-12-01` | `npx skills add sveltejs/ai-tools` |
