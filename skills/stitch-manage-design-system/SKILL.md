@@ -29,9 +29,14 @@ Stitch MCP tools:
 1. **Project lookup**: Use `list_projects` to find the target `projectId`.
 2. **Screen lookup**: Use `list_screens` for that `projectId` to find
    representative screens (e.g., "Home", "Main Dashboard").
-3. **Metadata fetch**: Call `get_screen` for the target screen to get
-   `screenshot.downloadUrl` and `htmlCode.downloadUrl`.
-4. **Asset download**: Use `read_url_content` to fetch the HTML code.
+3. **Metadata fetch**: Call `get_screen` with `name` set to the full resource
+   name (`projects/{projectId}/screens/{screenId}`) to retrieve `htmlCode.name`
+   and `screenshot.name` (when present).
+4. **Asset download**: Call the `download_file` MCP tool with `name` set to
+   `htmlCode.name` to retrieve the raw HTML (`html` field), and optionally with
+   `screenshot.name` for the base64-encoded screenshot (`image` field). Do
+   **not** fetch `downloadUrl` directly with `read_url_content`, `web_fetch`, or
+   `curl` (those URLs require credentials and return a JSON wrapper).
 
 ## 🧠 Synthesis from Description
 
@@ -65,12 +70,17 @@ design system in Stitch.
 1. **Upload `DESIGN.md`**:
    - **Option A (Recommended - Uploader Script)**: Use the modified `upload-to-stitch` Python script which natively handles `.md` files. It base64-encodes the markdown file in-process and sends it to the `/v1/projects/{projectId}/screens:batchCreate` endpoint, bypassing output token limits.
      ```bash
-     python3 stitch-skills/plugins/stitch-design/skills/upload-to-stitch/scripts/upload_to_stitch.py \
+     python3 <UPLOAD_TO_STITCH_SKILL_DIR>/scripts/upload_to_stitch.py \
        --project-id <PROJECT_ID> \
        --file-path /path/to/DESIGN.md \
        --api-key <API_KEY> \
        --generated-by <GENERATED_BY>
      ```
+     Replace `<UPLOAD_TO_STITCH_SKILL_DIR>` with the absolute path to the
+     installed `upload-to-stitch` skill directory (sibling to this skill's
+     directory, or `plugins/stitch-design/skills/upload-to-stitch` in a repo
+     clone). Do not assume a `stitch-skills/` checkout in the current working
+     directory.
      Set `<GENERATED_BY>` to identify the skill or tool that produced the
      `DESIGN.md`. Use the calling skill name when invoked from another skill
      (e.g. `stitch::code-to-design`), or the agent/tool name for standalone
