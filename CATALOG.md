@@ -1,6 +1,6 @@
 # Full skill catalog
 
-1149 installable `SKILL.md` skills across 12 categories. See [README.md](./README.md) for quick install commands, lean presets, and direct vendor installs.
+1148 installable `SKILL.md` skills across 12 categories. See [README.md](./README.md) for quick install commands, lean presets, and direct vendor installs.
 
 ## Categories
 
@@ -9,7 +9,7 @@
 | [Senior Software Engineering & Architecture](#senior-software-engineering--architecture) | `senior-swe` | 99 |
 | [Programming Languages, Web & Mobile Frameworks](#programming-languages-web--mobile-frameworks) | `programming` | 109 |
 | [Databases, Analytics & Data Engineering](#databases-analytics--data-engineering) | `databases-data` | 75 |
-| [AI, LLM Engineering, ML & Agent Intelligence](#ai-llm-engineering-ml--agent-intelligence) | `ai-ml-agents` | 75 |
+| [AI, LLM Engineering, ML & Agent Intelligence](#ai-llm-engineering-ml--agent-intelligence) | `ai-ml-agents` | 74 |
 | [Data Science, Scientific Computing & Research](#data-science-scientific-computing--research) | `data-science` | 57 |
 | [Linux World, Terminal, Containers & DevOps](#linux-world-terminal-containers--devops) | `linux-devops` | 125 |
 | [Server Maintenance, Hardening & Sysadmin](#server-maintenance-hardening--sysadmin) | `server-maintenance` | 41 |
@@ -360,7 +360,6 @@
 | [`hf-cloud-sagemaker-production-defaults`](./skills/hf-cloud-sagemaker-production-defaults/SKILL.md) | Create a SageMaker endpoint (real-time, real-time scale-to-zero, or async) with autoscaling, CloudWatch alarms, and tag… | [`huggingface/skills`](https://github.com/huggingface/skills) | `official` | `419L / 27.0 KiB` | `scripts (6)` | `Apache-2.0` |
 | [`hf-cloud-serving-image-selection`](./skills/hf-cloud-serving-image-selection/SKILL.md) | Pick the right serving container for a SageMaker model deployment and find its current image URI. Use this skill whenev… | [`huggingface/skills`](https://github.com/huggingface/skills) | `official` | `220L / 18.1 KiB` | `scripts (1)` | `Apache-2.0` |
 | [`hf-mem`](./skills/hf-mem/SKILL.md) | Estimate the GPU memory needed to run a Hugging Face model (weights, KV cache and inference overhead) and whether it fi… | [`huggingface/skills`](https://github.com/huggingface/skills) | `official` | `31L / 1.9 KiB` | prompt | `Apache-2.0` |
-| [`huggingface-best`](./skills/huggingface-best/SKILL.md) | Use when the user asks about finding the best, top, or recommended model for a task, wants to know what AI model to use… | [`huggingface/skills`](https://github.com/huggingface/skills) | `official` | `134L / 5.7 KiB` | prompt | `Apache-2.0` |
 | [`huggingface-datasets`](./skills/huggingface-datasets/SKILL.md) | Use this skill for Hugging Face Dataset Viewer API workflows that fetch subset/split metadata, paginate rows, search te… | [`huggingface/skills`](https://github.com/huggingface/skills) | `official` | `107L / 4.6 KiB` | prompt | `Apache-2.0` |
 | [`huggingface-gradio`](./skills/huggingface-gradio/SKILL.md) | Build Gradio web UIs and demos in Python. Use when creating, modifying, debugging, or answering questions about Gradio… | [`huggingface/skills`](https://github.com/huggingface/skills) | `official` | `128L / 5.6 KiB` | prompt | `Apache-2.0` |
 | [`huggingface-lora-space-builder`](./skills/huggingface-lora-space-builder/SKILL.md) | Build and publish a Gradio demo on Hugging Face Spaces for a user-provided LoRA. Use when someone asks to create, gener… | [`huggingface/skills`](https://github.com/huggingface/skills) | `official` | `394L / 33.0 KiB` | prompt | `Apache-2.0` |

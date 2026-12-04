@@ -4,7 +4,7 @@
     "name": "beginwithu"
   },
   "metadata": {
-    "description": "1149 MIT/Apache-2.0 open-source Agent Skills with automated static checks, grouped into 5 lean presets and 12 categories.",
+    "description": "1148 MIT/Apache-2.0 open-source Agent Skills with automated static checks, grouped into 5 lean presets and 12 categories.",
     "pluginRoot": "./"
   },
   "plugins": [
@@ -419,7 +419,6 @@
         "./skills/hf-cloud-sagemaker-production-defaults",
         "./skills/hf-cloud-serving-image-selection",
         "./skills/hf-mem",
-        "./skills/huggingface-best",
         "./skills/huggingface-datasets",
         "./skills/huggingface-gradio",
         "./skills/huggingface-lora-space-builder",

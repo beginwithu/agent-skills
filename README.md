@@ -1,8 +1,8 @@
 # Agent Skills Collection
 
-[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Browse_&_Search-4f46e5?style=for-the-badge&labelColor=21262d&logo=googlechrome&logoColor=white)](https://beginwithu.github.io/agent-skills/) [![Skills](https://img.shields.io/badge/Skills-1149-30363d?style=for-the-badge&labelColor=21262d&logo=markdown&logoColor=a5b4fc)](./CATALOG.md) [![Sources](https://img.shields.io/badge/Sources-37-30363d?style=for-the-badge&labelColor=21262d&logo=git&logoColor=38bdf8)](./SOURCES.md) [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) [![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)
+[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Browse_&_Search-4f46e5?style=for-the-badge&labelColor=21262d&logo=googlechrome&logoColor=white)](https://beginwithu.github.io/agent-skills/) [![Skills](https://img.shields.io/badge/Skills-1148-30363d?style=for-the-badge&labelColor=21262d&logo=markdown&logoColor=a5b4fc)](./CATALOG.md) [![Sources](https://img.shields.io/badge/Sources-37-30363d?style=for-the-badge&labelColor=21262d&logo=git&logoColor=38bdf8)](./SOURCES.md) [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) [![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)
 
-1149 installable open-source `SKILL.md` skills collected from 37 MIT and Apache-2.0 repositories, plus 1 local one. Every skill passes automated static security and license checks, carries an `official`, `curated`, or `community` source tier, and installs individually or through 4 to 6 skill starter presets to keep agent context lean.
+1148 installable open-source `SKILL.md` skills collected from 37 MIT and Apache-2.0 repositories, plus 1 local one. Every skill passes automated static security and license checks, carries an `official`, `curated`, or `community` source tier, and installs individually or through 4 to 6 skill starter presets to keep agent context lean.
 
 Works with Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI, and other agents that follow the [Agent Skills](https://agentskills.io) format. Browse and filter every skill in the [interactive web catalog](https://beginwithu.github.io/agent-skills/) or in [CATALOG.md](./CATALOG.md).
 
@@ -122,7 +122,7 @@ Vendored skills in this repository update through scheduled per-tier sync pull r
 | [`microsoft/skills`](https://github.com/microsoft/skills) | 116 | `2026-12-01` | `npx skills add microsoft/skills` |
 | [`cloudflare/skills`](https://github.com/cloudflare/skills) | 24 | `2026-12-02` | `npx skills add cloudflare/skills` |
 | [`expo/skills`](https://github.com/expo/skills) | 23 | `2026-12-03` | `npx skills add expo/skills` |
-| [`huggingface/skills`](https://github.com/huggingface/skills) | 20 | `2026-12-01` | `npx skills add huggingface/skills` |
+| [`huggingface/skills`](https://github.com/huggingface/skills) | 19 | `2026-12-02` | `npx skills add huggingface/skills` |
 | [`dbt-labs/dbt-agent-skills`](https://github.com/dbt-labs/dbt-agent-skills) | 16 | `2026-12-01` | `npx skills add dbt-labs/dbt-agent-skills` |
 | [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills) | 16 | `2026-12-03` | `npx skills add google-labs-code/stitch-skills` |
 | [`getsentry/skills`](https://github.com/getsentry/skills) | 15 | `2026-12-01` | `npx skills add getsentry/skills` |
@@ -154,7 +154,7 @@ Browse the full per-skill tables (with tier, size, and script counts) in the [we
 | [Senior Software Engineering & Architecture](./CATALOG.md#senior-software-engineering--architecture) | `senior-swe` | 99 |
 | [Programming Languages, Web & Mobile Frameworks](./CATALOG.md#programming-languages-web--mobile-frameworks) | `programming` | 109 |
 | [Databases, Analytics & Data Engineering](./CATALOG.md#databases-analytics--data-engineering) | `databases-data` | 75 |
-| [AI, LLM Engineering, ML & Agent Intelligence](./CATALOG.md#ai-llm-engineering-ml--agent-intelligence) | `ai-ml-agents` | 75 |
+| [AI, LLM Engineering, ML & Agent Intelligence](./CATALOG.md#ai-llm-engineering-ml--agent-intelligence) | `ai-ml-agents` | 74 |
 | [Data Science, Scientific Computing & Research](./CATALOG.md#data-science-scientific-computing--research) | `data-science` | 57 |
 | [Linux World, Terminal, Containers & DevOps](./CATALOG.md#linux-world-terminal-containers--devops) | `linux-devops` | 125 |
 | [Server Maintenance, Hardening & Sysadmin](./CATALOG.md#server-maintenance-hardening--sysadmin) | `server-maintenance` | 41 |

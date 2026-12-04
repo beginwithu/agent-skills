@@ -2888,9 +2888,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "aafb3adfb80951cc90836cc6fd17bb345aa49eef",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "commit_date": "2026-12-02",
+      "synced_at": "2026-12-04",
       "skills": [
         {
           "src": "skills/hf-cli",
@@ -2970,11 +2970,6 @@
         {
           "src": "skills/hf-mem",
           "dest": "hf-mem",
-          "category": "ai-ml-agents"
-        },
-        {
-          "src": "skills/huggingface-best",
-          "dest": "huggingface-best",
           "category": "ai-ml-agents"
         },
         {
