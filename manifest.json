@@ -2667,9 +2667,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "ce4693b88722334625780ca8e9d54201b2d96f6d",
-      "commit_date": "2026-12-03",
-      "synced_at": "2026-12-04",
+      "commit": "1d27559be79a60dc6afae3f878a2d5099884b237",
+      "commit_date": "2026-12-07",
+      "synced_at": "2026-12-07",
       "skills": [
         {
           "src": "skills/docker-build-strategies",
@@ -3358,9 +3358,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
-      "commit_date": "2026-12-01",
-      "synced_at": "2026-12-04",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "commit_date": "2026-12-04",
+      "synced_at": "2026-12-07",
       "skills": [
         {
           "src": "skills/frontend-design",
@@ -3420,9 +3420,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "74ef0a6020769b4ed583c8093179850a16ab9f2a",
-      "commit_date": "2026-12-03",
-      "synced_at": "2026-12-04",
+      "commit": "4f9ba8fd7796074d3818b8f4bd16891687e89c09",
+      "commit_date": "2026-12-07",
+      "synced_at": "2026-12-07",
       "skills": [
         {
           "src": "skills/gemini-api-dev",
@@ -4937,9 +4937,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "74b8bcf98757c27ba6038f08e79ce5c901c11f71",
-      "commit_date": "2026-12-03",
-      "synced_at": "2026-12-04",
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "commit_date": "2026-12-05",
+      "synced_at": "2026-12-07",
       "skills": [
         {
           "src": "plugins/stitch-build/skills/react-components",
@@ -5382,9 +5382,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "0ee61459945ce5c1009850d5711e0e97550bed22",
-      "commit_date": "2026-12-02",
-      "synced_at": "2026-12-04",
+      "commit": "c8a07aa24151d9bfec2013702360e84607be50e0",
+      "commit_date": "2026-12-04",
+      "synced_at": "2026-12-07",
       "skills": [
         {
           "src": "plugins/neon-postgres/skills/neon",
@@ -5642,9 +5642,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "eef60419cb8b99eeef7e2cc3dce4d8bd05ae053c",
-      "commit_date": "2026-12-03",
-      "synced_at": "2026-12-04",
+      "commit": "6a71a48307fbae89b1b8dc414c2e040a9e633606",
+      "commit_date": "2026-12-04",
+      "synced_at": "2026-12-07",
       "skills": [
         {
           "src": "providers/agent-plugins/plugin/skills/connect-recommend",
@@ -5709,9 +5709,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "f109c3840bbbc707277928d5ffc0b3d3626f261b",
-      "commit_date": "2026-12-02",
-      "synced_at": "2026-12-04",
+      "commit": "51b3cf3062e88fb3aec5223ef8ec6e47bf58dac9",
+      "commit_date": "2026-12-06",
+      "synced_at": "2026-12-07",
       "skills": [
         {
           "src": "skills/browser-use",
