@@ -1,8 +1,8 @@
 # Agent Skills Collection
 
-[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Browse_&_Search-4f46e5?style=for-the-badge&labelColor=21262d&logo=googlechrome&logoColor=white)](https://beginwithu.github.io/agent-skills/) [![Skills](https://img.shields.io/badge/Skills-1148-30363d?style=for-the-badge&labelColor=21262d&logo=markdown&logoColor=a5b4fc)](./CATALOG.md) [![Sources](https://img.shields.io/badge/Sources-37-30363d?style=for-the-badge&labelColor=21262d&logo=git&logoColor=38bdf8)](./SOURCES.md) [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) [![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)
+[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Browse_&_Search-4f46e5?style=for-the-badge&labelColor=21262d&logo=googlechrome&logoColor=white)](https://beginwithu.github.io/agent-skills/) [![Skills](https://img.shields.io/badge/Skills-1149-30363d?style=for-the-badge&labelColor=21262d&logo=markdown&logoColor=a5b4fc)](./CATALOG.md) [![Sources](https://img.shields.io/badge/Sources-38-30363d?style=for-the-badge&labelColor=21262d&logo=git&logoColor=38bdf8)](./SOURCES.md) [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-30363d?style=for-the-badge&labelColor=21262d&logo=opensourceinitiative&logoColor=34d399)](./LICENSE) [![Stars](https://img.shields.io/github/stars/beginwithu/agent-skills?style=for-the-badge&label=Stars&labelColor=21262d&color=30363d&logo=github&logoColor=fbbf24)](https://github.com/beginwithu/agent-skills/stargazers)
 
-1148 installable open-source `SKILL.md` skills collected from 37 MIT and Apache-2.0 repositories, plus 1 local one. Every skill passes automated static security and license checks, carries an `official`, `curated`, or `community` source tier, and installs individually or through 4 to 6 skill starter presets to keep agent context lean.
+1149 installable open-source `SKILL.md` skills collected from 38 MIT and Apache-2.0 repositories, plus 1 local one. Every skill passes automated static security and license checks, carries an `official`, `curated`, or `community` source tier, and installs individually or through 4 to 6 skill starter presets to keep agent context lean.
 
 Works with Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI, and other agents that follow the [Agent Skills](https://agentskills.io) format. Browse and filter every skill in the [interactive web catalog](https://beginwithu.github.io/agent-skills/) or in [CATALOG.md](./CATALOG.md).
 
@@ -162,7 +162,7 @@ Browse the full per-skill tables (with tier, size, and script counts) in the [we
 | [Video Generation, Animation, Audio & 3D](./CATALOG.md#video-generation-animation-audio--3d) | `video` | 22 |
 | [Image Generation, Visual Design, UI/UX & Docs](./CATALOG.md#image-generation-visual-design-uiux--docs) | `image-design` | 66 |
 | [Security, Compliance, Testing & Meta-Skills](./CATALOG.md#security-compliance-testing--meta-skills) | `security-meta` | 104 |
-| [Product, Marketing, SEO, Growth & Business](./CATALOG.md#product-marketing-seo-growth--business) | `product-marketing` | 182 |
+| [Product, Marketing, SEO, Growth & Business](./CATALOG.md#product-marketing-seo-growth--business) | `product-marketing` | 183 |
 
 ## Upstream updates and validation
 
@@ -192,8 +192,9 @@ The workflow in [`.github/workflows/sync-upstream.yml`](./.github/workflows/sync
 
 ## Contributing
 
-Want to add a useful MIT or Apache-2.0 skill?
-- Quickest path: open a [skill request issue](https://github.com/beginwithu/agent-skills/issues/new?template=request-skill.yml) with the upstream repository URL and license.
-- Direct PR path: add the upstream repository (`source_type`, `license`, `skills`) to [manifest.json](./manifest.json), run `python3 scripts/sync-skills.py`, `python3 scripts/validate-skills.py`, and `python3 -m unittest discover -s tests -v`, then open a pull request.
+Want to add a useful MIT or Apache-2.0 skill? Please submit a pull request instead of opening an issue:
+- Add the upstream repository (`source_type`, `license`, `skills`) to [manifest.json](./manifest.json).
+- Run `python3 scripts/sync-skills.py --repo <owner/repo>`, `python3 scripts/build-site-data.py`, `python3 scripts/validate-skills.py`, and `python3 -m unittest discover -s tests -v`.
+- Open a pull request with your changes.
 
 See [SOURCES.md](./SOURCES.md) for pinned commit SHAs, sync dates, and per-skill license attribution.

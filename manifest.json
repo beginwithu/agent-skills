@@ -6353,6 +6353,23 @@
       "commit": "aed4de4e3beb80b812c82f628e5a40c36477f15c",
       "commit_date": "2026-12-03",
       "synced_at": "2026-12-09"
+    },
+    {
+      "repo": "michael-ilic/solo-venturing",
+      "branch": "main",
+      "license": "MIT",
+      "source_type": "curated",
+      "direct_install": false,
+      "skills": [
+        {
+          "src": "skills/solo-venturing",
+          "dest": "solo-venturing",
+          "category": "product-marketing"
+        }
+      ],
+      "commit": "49d738c185d26e7f7c6985139bad25db1634807e",
+      "commit_date": "2026-12-08",
+      "synced_at": "2026-12-12"
     }
   ]
 }

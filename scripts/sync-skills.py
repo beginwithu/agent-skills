@@ -1149,9 +1149,10 @@ def generate_docs(manifest: dict) -> None:
         "",
         "## Contributing",
         "",
-        "Want to add a useful MIT or Apache-2.0 skill?",
-        "- Quickest path: open a [skill request issue](https://github.com/beginwithu/agent-skills/issues/new?template=request-skill.yml) with the upstream repository URL and license.",
-        "- Direct PR path: add the upstream repository (`source_type`, `license`, `skills`) to [manifest.json](./manifest.json), run `python3 scripts/sync-skills.py`, `python3 scripts/validate-skills.py`, and `python3 -m unittest discover -s tests -v`, then open a pull request.",
+        "Want to add a useful MIT or Apache-2.0 skill? Please submit a pull request instead of opening an issue:",
+        "- Add the upstream repository (`source_type`, `license`, `skills`) to [manifest.json](./manifest.json).",
+        "- Run `python3 scripts/sync-skills.py --repo <owner/repo>`, `python3 scripts/build-site-data.py`, `python3 scripts/validate-skills.py`, and `python3 -m unittest discover -s tests -v`.",
+        "- Open a pull request with your changes.",
         "",
         "See [SOURCES.md](./SOURCES.md) for pinned commit SHAs, sync dates, and per-skill license attribution.",
     ]

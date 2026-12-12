@@ -1,6 +1,6 @@
 # Full skill catalog
 
-1148 installable `SKILL.md` skills across 12 categories. See [README.md](./README.md) for quick install commands, lean presets, and direct vendor installs.
+1149 installable `SKILL.md` skills across 12 categories. See [README.md](./README.md) for quick install commands, lean presets, and direct vendor installs.
 
 ## Categories
 
@@ -17,7 +17,7 @@
 | [Video Generation, Animation, Audio & 3D](#video-generation-animation-audio--3d) | `video` | 22 |
 | [Image Generation, Visual Design, UI/UX & Docs](#image-generation-visual-design-uiux--docs) | `image-design` | 66 |
 | [Security, Compliance, Testing & Meta-Skills](#security-compliance-testing--meta-skills) | `security-meta` | 104 |
-| [Product, Marketing, SEO, Growth & Business](#product-marketing-seo-growth--business) | `product-marketing` | 182 |
+| [Product, Marketing, SEO, Growth & Business](#product-marketing-seo-growth--business) | `product-marketing` | 183 |
 
 ## Senior Software Engineering & Architecture
 
@@ -1201,6 +1201,7 @@
 | [`social-content`](./skills/social-content/SKILL.md) | Write a LinkedIn post, X thread, Instagram, TikTok or Facebook post with each platform's hook, length and format. Use w… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `323L / 10.8 KiB` | prompt | `MIT` |
 | [`social-media-analyzer`](./skills/social-media-analyzer/SKILL.md) | Score social performance: engagement rate, reach, ROI per platform, benchmarks. Load whenever the user asks which platf… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `310L / 8.2 KiB` | `scripts (2)` | `MIT` |
 | [`social-media-manager`](./skills/social-media-manager/SKILL.md) | Plan social media: strategy, content calendar, community management, follower growth. Use whenever the user asks what t… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `205L / 9.1 KiB` | `scripts (1)` | `MIT` |
+| [`solo-venturing`](./skills/solo-venturing/SKILL.md) | Acts as a business-angel co-founder for a one-person founder, taking any app (mobile, web, desktop, browser extension,… | [`michael-ilic/solo-venturing`](https://github.com/michael-ilic/solo-venturing) | `curated` | `246L / 15.2 KiB` | `scripts (3)` | `MIT` |
 | [`source-audit`](./skills/source-audit/SKILL.md) | Use before publishing a draft that cites links: verify that each claim is actually supported by the source it points to… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `80L / 4.3 KiB` | `scripts (1)` | `MIT` |
 | [`spec-to-repo`](./skills/spec-to-repo/SKILL.md) | Use when the user says 'build me an app', 'create a project from this spec', 'scaffold a new repo', 'generate a starter… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `280L / 11.2 KiB` | `scripts (1)` | `MIT` |
 | [`stock-analysis`](./skills/stock-analysis/SKILL.md) | Analyze, research or value a listed stock or company (US, global, NSE or BSE) with verified data, ratios, scores and va… | [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills) | `community` | `318L / 32.7 KiB` | `scripts (6)` | `MIT` |
