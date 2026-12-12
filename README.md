@@ -192,7 +192,6 @@ The workflow in [`.github/workflows/sync-upstream.yml`](./.github/workflows/sync
 
 ## Contributing
 
-Want to add a useful MIT or Apache-2.0 skill?
-- Direct PR path: add the upstream repository (`source_type`, `license`, `skills`) to [manifest.json](./manifest.json), run `python3 scripts/sync-skills.py`, `python3 scripts/validate-skills.py`, and `python3 -m unittest discover -s tests -v`, then open a pull request.
+Want to add a useful MIT or Apache-2.0 skill? Add the upstream repository (`source_type`, `license`, `skills`) to [manifest.json](./manifest.json), run `python3 scripts/sync-skills.py`, `python3 scripts/validate-skills.py`, and `python3 -m unittest discover -s tests -v`, then open a pull request.
 
 See [SOURCES.md](./SOURCES.md) for pinned commit SHAs, sync dates, and per-skill license attribution.
