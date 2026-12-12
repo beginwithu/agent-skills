@@ -198,9 +198,9 @@
       "license": "MIT",
       "source_type": "community",
       "direct_install": false,
-      "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "commit_date": "2026-12-03",
+      "synced_at": "2026-12-09",
       "skills": [
         {
           "src": "engineering-team/skills/senior-architect",
@@ -6350,9 +6350,9 @@
           "category": "product-marketing"
         }
       ],
-      "commit": "1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8",
-      "commit_date": "2026-12-02",
-      "synced_at": "2026-12-02"
+      "commit": "aed4de4e3beb80b812c82f628e5a40c36477f15c",
+      "commit_date": "2026-12-03",
+      "synced_at": "2026-12-09"
     }
   ]
 }
