@@ -2667,9 +2667,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "26e3d50ae89aa12111519455a5e01de4481fa5ab",
-      "commit_date": "2026-12-10",
-      "synced_at": "2026-12-10",
+      "commit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
+      "commit_date": "2026-12-11",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "skills/docker-build-strategies",
@@ -2734,9 +2734,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
-      "commit_date": "2026-12-08",
-      "synced_at": "2026-12-10",
+      "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+      "commit_date": "2026-12-14",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "skills/cloudflare",
@@ -2995,9 +2995,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+      "commit_date": "2026-12-11",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "skills/find-bugs",
@@ -3420,9 +3420,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "591e3bb346dc68f3fd373526fddee3f0340c18a0",
-      "commit_date": "2026-12-09",
-      "synced_at": "2026-12-10",
+      "commit": "e9035ea4a51f2711b0e8c78570338f49668f666e",
+      "commit_date": "2026-12-14",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "skills/gemini-api-dev",
@@ -5116,9 +5116,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "612db15b0997d15eb5632e768a85fd5c10d6e25f",
-      "commit_date": "2026-12-10",
-      "synced_at": "2026-12-10",
+      "commit": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
+      "commit_date": "2026-12-11",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "plugins/expo/skills/eas-app-stores",
@@ -5243,9 +5243,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "8bc720f16102b3acce16e789c027f19b26492e87",
-      "commit_date": "2026-12-03",
-      "synced_at": "2026-12-04",
+      "commit": "4d24bca610f6abe794a3f973c906d1fa0526a366",
+      "commit_date": "2026-12-11",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "prisma-cli",
@@ -5382,9 +5382,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "13b4b84e425757c261eff578f414f3479c8505df",
-      "commit_date": "2026-12-07",
-      "synced_at": "2026-12-10",
+      "commit": "974866428f5ac6b479f35e6e8f876a067ae991b9",
+      "commit_date": "2026-12-11",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "plugins/neon-postgres/skills/neon",
@@ -5429,9 +5429,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "0d6915c5bfff79282e40e424394e9691cafd488d",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "0f0d2a01c3043888aeadefe98ade9c710a611d9c",
+      "commit_date": "2026-12-11",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "skills/chdb-datastore",
@@ -5642,9 +5642,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "97e5807d48cfe2591742b0a0637ef63ec7c1741f",
-      "commit_date": "2026-12-09",
-      "synced_at": "2026-12-10",
+      "commit": "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0",
+      "commit_date": "2026-12-10",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "providers/agent-plugins/plugin/skills/connect-recommend",
@@ -5709,9 +5709,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "8e6a1c11b8f869f066a8331f6c53975480946aee",
-      "commit_date": "2026-12-09",
-      "synced_at": "2026-12-10",
+      "commit": "b9e14693e63f32154d30ba1959d7f83ac35800ab",
+      "commit_date": "2026-12-11",
+      "synced_at": "2026-12-14",
       "skills": [
         {
           "src": "skills/browser-use",
