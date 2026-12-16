@@ -1536,9 +1536,9 @@
       "license": "MIT",
       "source_type": "community",
       "direct_install": false,
-      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+      "commit_date": "2026-12-15",
+      "synced_at": "2026-12-16",
       "skills": [
         {
           "src": "skills/cpp-coding-standards",
