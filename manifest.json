@@ -181,9 +181,9 @@
       "license": "MIT",
       "source_type": "curated",
       "direct_install": false,
-      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
-      "commit_date": "2026-11-19",
-      "synced_at": "2026-12-02",
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "commit_date": "2026-12-13",
+      "synced_at": "2026-12-15",
       "skills": [
         {
           "src": ".",
@@ -1402,9 +1402,9 @@
       "license": "MIT",
       "source_type": "curated",
       "direct_install": false,
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "commit_date": "2026-12-11",
+      "synced_at": "2026-12-15",
       "skills": [
         {
           "src": "skills/brainstorming",
@@ -1474,9 +1474,9 @@
       "license": "MIT",
       "source_type": "curated",
       "direct_install": false,
-      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
-      "commit_date": "2026-12-08",
-      "synced_at": "2026-12-08",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "commit_date": "2026-12-15",
+      "synced_at": "2026-12-15",
       "skills": [
         {
           "src": "skills/engineering/improve-codebase-architecture",
@@ -3452,9 +3452,9 @@
       "license": "MIT",
       "source_type": "curated",
       "direct_install": false,
-      "commit": "550b0fe3474e41c5e4965b6dda75d28aae58d711",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "cc1394c1810bc7035fedbabd38aab0c87be9e745",
+      "commit_date": "2026-12-12",
+      "synced_at": "2026-12-15",
       "skills": [
         {
           "src": "01-provisioning-and-bootstrap/linux-server-provisioning",
@@ -4418,9 +4418,9 @@
       "license": "MIT",
       "source_type": "curated",
       "direct_install": false,
-      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
-      "commit_date": "2026-12-06",
-      "synced_at": "2026-12-08",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "commit_date": "2026-12-14",
+      "synced_at": "2026-12-15",
       "skills": [
         {
           "src": "skills/ab-testing",
@@ -4640,9 +4640,9 @@
       "license": "MIT",
       "source_type": "curated",
       "direct_install": false,
-      "commit": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
-      "commit_date": "2026-12-07",
-      "synced_at": "2026-12-08",
+      "commit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+      "commit_date": "2026-12-14",
+      "synced_at": "2026-12-15",
       "skills": [
         {
           "src": "skills/aeon",
@@ -5029,9 +5029,9 @@
       "license": "MIT",
       "source_type": "curated",
       "direct_install": false,
-      "commit": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
-      "commit_date": "2026-12-04",
-      "synced_at": "2026-12-08",
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
+      "commit_date": "2026-12-15",
+      "synced_at": "2026-12-15",
       "skills": [
         {
           "src": "skills/antfu",
