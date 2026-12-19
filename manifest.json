@@ -2734,9 +2734,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
-      "commit_date": "2026-12-14",
-      "synced_at": "2026-12-14",
+      "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
+      "commit_date": "2026-12-15",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "skills/cloudflare",
@@ -3420,9 +3420,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "e9035ea4a51f2711b0e8c78570338f49668f666e",
-      "commit_date": "2026-12-14",
-      "synced_at": "2026-12-14",
+      "commit": "657b8b7c87e35185b170bea202d531c4d46d7e64",
+      "commit_date": "2026-12-17",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "skills/gemini-api-dev",
@@ -4937,9 +4937,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "953d8f86cb1d19517afc93350e376b56778ee73e",
-      "commit_date": "2026-12-10",
-      "synced_at": "2026-12-10",
+      "commit": "10b1e077b1f59054af29a3bce87988741f4784e3",
+      "commit_date": "2026-12-16",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "plugins/stitch-build/skills/react-components",
@@ -5116,9 +5116,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
-      "commit_date": "2026-12-11",
-      "synced_at": "2026-12-14",
+      "commit": "c97d6a84c8aac50ce6ba7a61749bccdacfdbfe60",
+      "commit_date": "2026-12-16",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "plugins/expo/skills/eas-app-stores",
@@ -5243,9 +5243,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "4d24bca610f6abe794a3f973c906d1fa0526a366",
-      "commit_date": "2026-12-11",
-      "synced_at": "2026-12-14",
+      "commit": "556883610f4e5e0364c810b280d0cb862666bb30",
+      "commit_date": "2026-12-16",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "prisma-cli",
@@ -5382,9 +5382,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "974866428f5ac6b479f35e6e8f876a067ae991b9",
-      "commit_date": "2026-12-11",
-      "synced_at": "2026-12-14",
+      "commit": "fdfb165d94f335650a9624e8d914b1d8f46bebd5",
+      "commit_date": "2026-12-16",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "plugins/neon-postgres/skills/neon",
@@ -5620,9 +5620,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "32e081d9b0e5f444bbdfda1cdad6a67a57275692",
+      "commit_date": "2026-12-14",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "packages/opencode/skills/svelte-code-writer",
@@ -5642,9 +5642,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0",
-      "commit_date": "2026-12-10",
-      "synced_at": "2026-12-14",
+      "commit": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff",
+      "commit_date": "2026-12-16",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "providers/agent-plugins/plugin/skills/connect-recommend",
@@ -5709,9 +5709,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "b9e14693e63f32154d30ba1959d7f83ac35800ab",
-      "commit_date": "2026-12-11",
-      "synced_at": "2026-12-14",
+      "commit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f",
+      "commit_date": "2026-12-16",
+      "synced_at": "2026-12-17",
       "skills": [
         {
           "src": "skills/browser-use",

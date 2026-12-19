@@ -53,6 +53,7 @@ Check `list_tools` to see whether Stitch MCP exposes **V2** (`project_list`, `ca
      - Call `[stitch_prefix]:file_get` (`{"projectId": "<projectId>", "paths": [...]}`) to batch-fetch image assets (base64-decode `data` → `assets/screens/{screen-name}.png`) or screen HTML (`content`, which can be rendered/screenshotted if no PNG exists).
    - **V1 (`/mcp/v1`):**
      - Call `[stitch_prefix]:list_screens` with the numeric `projectId`, then `[stitch_prefix]:get_screen` with `{"name": "projects/{projectId}/screens/{screenId}"}` to get `screenshot.name`, `htmlCode.name`, `width`, `height`, and `title`.
+     - `list_screens` may leave out recently generated screens until the project is opened in the Stitch web UI. If an expected screen is missing, give the user a direct link, `https://stitch.withgoogle.com/projects/<projectId>` with the real project ID filled in, and ask them to open it and let it load. Then call `list_screens` again.
      - Call `[stitch_prefix]:download_file` with `name` set to `screenshot.name`, base64-decode `image`, and save to `assets/screens/{screen-name}.png`.
    - Do **not** fetch `downloadUrl` directly with `web_fetch` or unauthenticated `curl` (those URLs require credentials and return a JSON wrapper).
    - Organize assets in order of the intended walkthrough flow.
@@ -65,10 +66,11 @@ Check `list_tools` to see whether Stitch MCP exposes **V2** (`project_list`, `ca
 
 2. **Create new Remotion project** (if needed):
    ```bash
-   npm create video@latest -- --blank
+   npm create video@latest -- --yes --blank video
    ```
-   - Choose TypeScript template
-   - Set up in a dedicated `video/` directory
+   - `--yes` skips the interactive prompts, which is required when an agent runs this without a TTY (otherwise it exits 0 and creates nothing)
+   - `--blank` selects the blank TypeScript template, and `video` is the directory to create
+   - Add `--skills` to also install Remotion's agent skills
 
 3. **Install dependencies**:
    ```bash
@@ -264,7 +266,7 @@ Add narration to the walkthrough:
 
 Extract text from Stitch HTML code for automatic annotations:
 
-1. Call `[stitch_prefix]:download_file` with `htmlCode.name` for each screen to retrieve its `html` content
+1. Call `[stitch_prefix]:file_get` (V2, passing each screen's `sourceUri` in `paths`) or `[stitch_prefix]:download_file` (V1, passing `htmlCode.name`) to retrieve each screen's HTML content
 2. Parse HTML to extract key text elements (headings, buttons, labels)
 3. Generate automatic callouts for important UI elements
 4. Add to composition as timed text overlays
@@ -335,7 +337,7 @@ Show step-by-step user journey:
 
 | Issue | Solution |
 |-------|----------|
-| **Blurry screenshots** | Use `[stitch_prefix]:download_file` with `screenshot.name` to retrieve full-resolution PNGs (do not fetch thumbnail URLs) |
+| **Blurry screenshots** | Use `[stitch_prefix]:file_get` (V2, passing the image `sourceUri` in `paths`) or `[stitch_prefix]:download_file` (V1, passing `screenshot.name`) to retrieve full-resolution PNGs (do not fetch thumbnail URLs) |
 | **Misaligned text** | Verify screen dimensions match composition size; adjust text positioning based on actual screen size |
 | **Choppy animations** | Increase frame rate to 60fps; use proper spring configurations with appropriate damping |
 | **Remotion build fails** | Check Node version compatibility; ensure all dependencies are installed; review Remotion docs |
