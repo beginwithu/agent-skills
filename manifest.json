@@ -2734,9 +2734,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
-      "commit_date": "2026-12-15",
-      "synced_at": "2026-12-17",
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+      "commit_date": "2026-12-17",
+      "synced_at": "2026-12-21",
       "skills": [
         {
           "src": "skills/cloudflare",
@@ -3420,9 +3420,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "657b8b7c87e35185b170bea202d531c4d46d7e64",
-      "commit_date": "2026-12-17",
-      "synced_at": "2026-12-17",
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+      "commit_date": "2026-12-18",
+      "synced_at": "2026-12-21",
       "skills": [
         {
           "src": "skills/gemini-api-dev",
@@ -5116,9 +5116,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "c97d6a84c8aac50ce6ba7a61749bccdacfdbfe60",
-      "commit_date": "2026-12-16",
-      "synced_at": "2026-12-17",
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "commit_date": "2026-12-17",
+      "synced_at": "2026-12-21",
       "skills": [
         {
           "src": "plugins/expo/skills/eas-app-stores",
@@ -5243,9 +5243,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "556883610f4e5e0364c810b280d0cb862666bb30",
-      "commit_date": "2026-12-16",
-      "synced_at": "2026-12-17",
+      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+      "commit_date": "2026-12-18",
+      "synced_at": "2026-12-21",
       "skills": [
         {
           "src": "prisma-cli",
@@ -5382,9 +5382,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "fdfb165d94f335650a9624e8d914b1d8f46bebd5",
-      "commit_date": "2026-12-16",
-      "synced_at": "2026-12-17",
+      "commit": "49da82f58bd3e9d5dd843129597d34393cb7a0c8",
+      "commit_date": "2026-12-18",
+      "synced_at": "2026-12-21",
       "skills": [
         {
           "src": "plugins/neon-postgres/skills/neon",
@@ -5429,9 +5429,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "0f0d2a01c3043888aeadefe98ade9c710a611d9c",
-      "commit_date": "2026-12-11",
-      "synced_at": "2026-12-14",
+      "commit": "1b0fead245915cea4521b5dd1afc880401e32dfa",
+      "commit_date": "2026-12-17",
+      "synced_at": "2026-12-21",
       "skills": [
         {
           "src": "skills/chdb-datastore",
@@ -5642,9 +5642,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff",
-      "commit_date": "2026-12-16",
-      "synced_at": "2026-12-17",
+      "commit": "8d96446740143586ef7f4d88e65873669764ab8b",
+      "commit_date": "2026-12-19",
+      "synced_at": "2026-12-21",
       "skills": [
         {
           "src": "providers/agent-plugins/plugin/skills/connect-recommend",
