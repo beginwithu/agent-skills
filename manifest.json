@@ -2667,9 +2667,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
-      "commit_date": "2026-12-11",
-      "synced_at": "2026-12-14",
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "commit_date": "2026-12-22",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "skills/docker-build-strategies",
@@ -2995,9 +2995,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
-      "commit_date": "2026-12-11",
-      "synced_at": "2026-12-14",
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "commit_date": "2026-12-22",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "skills/find-bugs",
@@ -3358,9 +3358,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-      "commit_date": "2026-12-04",
-      "synced_at": "2026-12-07",
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "commit_date": "2026-12-22",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "skills/frontend-design",
@@ -4937,9 +4937,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "10b1e077b1f59054af29a3bce87988741f4784e3",
-      "commit_date": "2026-12-16",
-      "synced_at": "2026-12-17",
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "commit_date": "2026-12-21",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "plugins/stitch-build/skills/react-components",
@@ -5243,9 +5243,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
-      "commit_date": "2026-12-18",
-      "synced_at": "2026-12-21",
+      "commit": "2e495ae6e31ccd7cbca4433ef0a15b823653ca9a",
+      "commit_date": "2026-12-23",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "prisma-cli",
@@ -5382,9 +5382,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "49da82f58bd3e9d5dd843129597d34393cb7a0c8",
-      "commit_date": "2026-12-18",
-      "synced_at": "2026-12-21",
+      "commit": "5f2ade383126f871c904c69c166b07026709302a",
+      "commit_date": "2026-12-23",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "plugins/neon-postgres/skills/neon",
@@ -5429,9 +5429,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "1b0fead245915cea4521b5dd1afc880401e32dfa",
-      "commit_date": "2026-12-17",
-      "synced_at": "2026-12-21",
+      "commit": "2ffc33593fe04ea9325a8e537b3839f6ebb7ad11",
+      "commit_date": "2026-12-21",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "skills/chdb-datastore",
@@ -5496,9 +5496,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "f6ed002d03084cb39c01d1d58904d47a36f5322a",
-      "commit_date": "",
-      "synced_at": "2026-12-01",
+      "commit": "c8f8149737c2928c67c3888dc716d98acb129c14",
+      "commit_date": "2026-12-23",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "skills/mysql",
@@ -5642,9 +5642,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "8d96446740143586ef7f4d88e65873669764ab8b",
-      "commit_date": "2026-12-19",
-      "synced_at": "2026-12-21",
+      "commit": "e6d591ccdc74f8a303709bbec7484fb43a3b4d7d",
+      "commit_date": "2026-12-23",
+      "synced_at": "2026-12-24",
       "skills": [
         {
           "src": "providers/agent-plugins/plugin/skills/connect-recommend",
