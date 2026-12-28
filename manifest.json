@@ -5382,9 +5382,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "5f2ade383126f871c904c69c166b07026709302a",
-      "commit_date": "2026-12-23",
-      "synced_at": "2026-12-24",
+      "commit": "7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb",
+      "commit_date": "2026-12-27",
+      "synced_at": "2026-12-28",
       "skills": [
         {
           "src": "plugins/neon-postgres/skills/neon",
@@ -5620,9 +5620,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "32e081d9b0e5f444bbdfda1cdad6a67a57275692",
-      "commit_date": "2026-12-14",
-      "synced_at": "2026-12-17",
+      "commit": "0b1b4fca5d3000b15ca0c05ae6528b419f3f108b",
+      "commit_date": "2026-12-26",
+      "synced_at": "2026-12-28",
       "skills": [
         {
           "src": "packages/opencode/skills/svelte-code-writer",
@@ -5642,9 +5642,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "e6d591ccdc74f8a303709bbec7484fb43a3b4d7d",
-      "commit_date": "2026-12-23",
-      "synced_at": "2026-12-24",
+      "commit": "335fe82ee80360ef58431ed621446dcc5ecad105",
+      "commit_date": "2026-12-24",
+      "synced_at": "2026-12-28",
       "skills": [
         {
           "src": "providers/agent-plugins/plugin/skills/connect-recommend",
@@ -5709,9 +5709,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f",
-      "commit_date": "2026-12-16",
-      "synced_at": "2026-12-17",
+      "commit": "fb2d8d0d31b2ad1203c291c9f304a53e833d360f",
+      "commit_date": "2026-12-26",
+      "synced_at": "2026-12-28",
       "skills": [
         {
           "src": "skills/browser-use",
