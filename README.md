@@ -131,8 +131,8 @@ Vendored skills in this repository update through scheduled per-tier sync pull r
 | [`docker/skills`](https://github.com/docker/skills) | 11 | `2026-12-22` | `npx skills add docker/skills` |
 | [`stripe/ai`](https://github.com/stripe/ai) | 11 | `2026-12-24` | `npx skills add stripe/ai` |
 | [`anthropics/skills`](https://github.com/anthropics/skills) | 10 | `2026-12-22` | `npx skills add anthropics/skills` |
-| [`prisma/skills`](https://github.com/prisma/skills) | 9 | `2026-12-23` | `npx skills add prisma/skills` |
-| [`neondatabase/agent-skills`](https://github.com/neondatabase/agent-skills) | 7 | `2026-12-27` | `npx skills add neondatabase/agent-skills` |
+| [`prisma/skills`](https://github.com/prisma/skills) | 9 | `2026-12-30` | `npx skills add prisma/skills` |
+| [`neondatabase/agent-skills`](https://github.com/neondatabase/agent-skills) | 7 | `2026-12-30` | `npx skills add neondatabase/agent-skills` |
 | [`browser-use/browser-use`](https://github.com/browser-use/browser-use) | 6 | `2026-12-26` | `npx skills add browser-use/browser-use` |
 | [`google-gemini/gemini-skills`](https://github.com/google-gemini/gemini-skills) | 4 | `2026-12-18` | `npx skills add google-gemini/gemini-skills` |
 | [`planetscale/database-skills`](https://github.com/planetscale/database-skills) | 4 | `2026-12-23` | `npx skills add planetscale/database-skills` |
