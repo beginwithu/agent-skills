@@ -5243,9 +5243,9 @@
       "license": "MIT",
       "source_type": "official",
       "direct_install": true,
-      "commit": "2e495ae6e31ccd7cbca4433ef0a15b823653ca9a",
-      "commit_date": "2026-12-23",
-      "synced_at": "2026-12-24",
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "commit_date": "2026-12-30",
+      "synced_at": "2026-12-31",
       "skills": [
         {
           "src": "prisma-cli",
@@ -5382,9 +5382,9 @@
       "license": "Apache-2.0",
       "source_type": "official",
       "direct_install": true,
-      "commit": "7fe7e4b6a1f8782c4c7f479f26c61bba45707fbb",
-      "commit_date": "2026-12-27",
-      "synced_at": "2026-12-28",
+      "commit": "9c0961b7dfac3754e731f23316cc7dea3d21ff81",
+      "commit_date": "2026-12-30",
+      "synced_at": "2026-12-31",
       "skills": [
         {
           "src": "plugins/neon-postgres/skills/neon",
